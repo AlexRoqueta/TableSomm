@@ -15,5 +15,11 @@ This folder is ready for static deployment.
 
 ## Included
 - `index.html` — standalone app with embedded logo and seeded menu/wine data
+- `robots.txt`, `sitemap.xml` — search engine basics
 - `netlify.toml` — basic Netlify config
 - `vercel.json` — basic Vercel config
+
+## Importing and backups
+- PDF, PNG, JPEG, WEBP, GIF, JSON and CSV imports open a review step (edit or remove items, then Replace or Merge). The last import can be undone.
+- Several photos of one menu can be selected together; each photo is one parser request.
+- Data lives only in the browser. Use **Export data** and **Restore backup** in the Manager view.

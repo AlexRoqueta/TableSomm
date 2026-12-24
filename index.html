@@ -1,7 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0d3b4a"><title>TableSomm</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0d3b4a"><title>Sommelier | Restaurant menu and wine pairing</title>
+<meta name="description" content="Sommelier turns a restaurant's food menu and wine list into table-side pairing recommendations for managers and servers.">
+<link rel="canonical" href="https://tablesomm.onrender.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sommelier"><meta property="og:title" content="Sommelier | Restaurant menu and wine pairing"><meta property="og:description" content="Sommelier turns a restaurant's food menu and wine list into table-side pairing recommendations for managers and servers."><meta property="og:url" content="https://tablesomm.onrender.com/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2374142f'/%3E%3Cpath d='M20 9h24c0 9-5 15-9 20v14c0 3 1 6 4 9v4H25v-4c3-3 4-6 4-9V29c-4-5-9-11-9-20Z' fill='none' stroke='%23f1d79f' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://api.fontshare.com"><link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
 <style>
 :root,[data-theme=light]{--text-xs:clamp(.75rem,.7rem + .25vw,.875rem);--text-sm:clamp(.875rem,.8rem + .35vw,1rem);--text-base:clamp(1rem,.95rem + .25vw,1.125rem);--text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);--text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);--s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.25rem;--s6:1.5rem;--s8:2rem;--s10:2.5rem;--bg:#f7f3f4;--sf:#fffafb;--sf2:#f7eef0;--off:#f1e3e7;--bd:#e5d2d8;--dv:#eddfe3;--tx:#23161b;--mut:#7a5a63;--inv:#fff7f8;--pri:#6f1d2b;--prisoft:#f1d8de;--blue:#7f3047;--green:#6f5d2b;--amber:#a34f2c;--r1:.6rem;--r2:1rem;--r3:1.35rem;--rf:999px;--shadow:0 18px 40px rgba(13,59,74,.10);--font:'Satoshi',Inter,sans-serif}
@@ -62,28 +67,101 @@
 .mgr-acc-body > .panel{margin-top:0}
 .mgr-acc-body > .panel + .panel,.mgr-acc-body > .grid + .panel,.mgr-acc-body > .panel + .grid{margin-top:var(--s5)}
 #reportContent{display:none}#reportContent.active{display:block}#reportContent .rpt-section{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--dv)}#reportContent .rpt-section:first-of-type{border-top:none;margin-top:var(--s4);padding-top:0}#reportContent h3{margin:0 0 .5rem;color:var(--pri);font-size:var(--text-lg)}#reportContent h4{margin:.75rem 0 .35rem;font-size:var(--text-base)}#reportContent .rpt-item{padding:var(--s3) 0;border-bottom:1px dashed var(--dv)}#reportContent .rpt-item:last-child{border-bottom:none}#reportContent .rpt-meta{font-size:var(--text-xs);color:var(--mut);margin-top:.2rem}#reportContent .rpt-why{font-size:var(--text-sm);margin-top:.35rem;line-height:1.45}#reportContent .rpt-price{font-weight:700;color:var(--pri);font-size:var(--text-sm)}#reportContent ul{margin:.4rem 0 .4rem 1.2rem;padding:0}#reportContent ul li{margin:.3rem 0;font-size:var(--text-sm);line-height:1.5}#reportContent .rpt-header{margin-bottom:var(--s4)}#reportContent .rpt-header h2{margin:0;font-size:var(--text-xl);color:var(--pri)}#reportContent .rpt-header p{margin:.25rem 0 0;color:var(--mut)}#reportContent .rpt-intro{font-size:var(--text-sm);color:var(--mut);margin-bottom:var(--s3)}@media print{@page{margin:0.6in}html,body{background:#fff!important;color:#000!important;overflow:visible!important;height:auto!important}body{display:block!important}body *{visibility:hidden!important}#reportContent,#reportContent *{visibility:visible!important}#reportContent{position:absolute!important;left:0;top:0;width:100%;padding:0;margin:0;background:#fff!important;color:#000!important;box-shadow:none!important;border:none!important;display:block!important}#reportContent h2,#reportContent h3,#reportContent h4{color:#000!important;page-break-after:avoid}#reportContent .rpt-price{color:#000!important}#reportContent .rpt-section{border-top:1px solid #555!important;page-break-inside:avoid;margin-top:1rem;padding-top:.75rem}#reportContent .rpt-section:first-of-type{border-top:none!important}#reportContent .rpt-item{border-bottom:1px dashed #888!important;page-break-inside:avoid}#reportContent .rpt-meta{color:#444!important}#reportContent .rpt-intro,#reportContent .rpt-header p{color:#333!important}}
+/* Import review, save warning, mobile drawer */
+.sidebar-close{display:none}.save-warning{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:.75rem 1rem;margin-bottom:var(--s4);border:2px solid var(--amber);border-radius:var(--r2);background:var(--sf);font-size:var(--text-sm);font-weight:700}
+.review{width:min(860px,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);padding:0;border:1px solid var(--bd);border-radius:var(--r3);background:var(--sf);color:var(--tx);box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.review[open]{display:flex;flex-direction:column;overflow:hidden}.review::backdrop{background:rgba(20,10,14,.6)}
+.review-head,.review-foot{padding:var(--s4) var(--s5);flex-shrink:0}.review-head{border-bottom:1px solid var(--dv)}.review-head h2{margin:0;font-size:var(--text-lg);color:var(--pri)}.review-head p{margin:.25rem 0 0}.review-foot{border-top:1px solid var(--dv);display:grid;gap:.6rem}
+.review-body{overflow:auto;padding:var(--s4) var(--s5);min-height:0;flex:1}.review-warn{padding:.75rem 1rem;border-radius:var(--r2);border:1px solid var(--amber);margin-bottom:var(--s4);font-size:var(--text-sm)}.review-warn ul{margin:.25rem 0 0;padding-left:1.1rem}
+.review-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.6rem;align-items:end;padding:var(--s3);border:1px solid var(--bd);border-radius:var(--r2);margin-bottom:.6rem;background:var(--sf2)}.review-row.flagged{border-color:var(--amber);border-width:2px}.review-row label{font-size:var(--text-xs);grid-column:span 2;min-width:0}.review-row label.wide{grid-column:span 4}.review-row input,.review-row select{padding:.55rem .65rem;font-size:var(--text-sm);min-width:0}.review-row .flags{grid-column:1/-1;display:flex;gap:.4rem;flex-wrap:wrap}.review-row .flags:empty{display:none}.review-row .flags .pill{color:var(--tx);border:1px solid var(--amber)}.review-row .btn{grid-column:span 2;padding:.55rem}
+.review-modes{display:flex;gap:var(--s4);flex-wrap:wrap;border:0;margin:0;padding:0}.review-modes label,.review-check{display:flex;gap:.45rem;align-items:center;font-size:var(--text-sm)}.review-modes input,.review-check input{width:auto}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+@media (max-width:980px){.sidebar-close{display:inline-block;align-self:flex-end}}
+@media (max-width:640px){.review{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}.review-head,.review-body,.review-foot{padding-left:var(--s4);padding-right:var(--s4)}.review-row label{grid-column:span 6}.review-row label.wide{grid-column:1/-1}.review-row .btn{grid-column:span 6}}
 </style>
 </head>
 <body>
 <div class="app">
-<aside class="sidebar" id="sidebar"><div class="logo"><svg viewBox="0 0 64 64" fill="none" aria-label="logo"><path d="M19 8h26c0 10-5 16-9 21v14c0 3 1 5 4 8v5H24v-5c3-3 4-5 4-8V29c-4-5-9-11-9-21Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M24 18h16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><div><h1 id="brandRestaurantName">TableSomm</h1><p id="brandTagline">Manager + server workspace</p></div></div>
+<aside class="sidebar" id="sidebar"><button type="button" class="btn btn-secondary sidebar-close" id="closeMenuBtn">Close menu</button><div class="logo"><svg viewBox="0 0 64 64" fill="none" aria-label="logo"><path d="M19 8h26c0 10-5 16-9 21v14c0 3 1 5 4 8v5H24v-5c3-3 4-5 4-8V29c-4-5-9-11-9-21Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M24 18h16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><div><h1 id="brandRestaurantName">Sommelier</h1><p id="brandTagline">Manager + server workspace</p></div></div>
 <nav class="nav"><button class="active" data-view-btn="overview">Overview</button><button data-view-btn="service">Service mode</button><button data-view-btn="manager">Manager</button><button data-view-btn="analytics">Analytics</button><button data-view-btn="settings">Settings</button></nav>
-<div class="card"><div class="tiny muted">Role aware</div><strong id="roleBadge">Manager</strong><p class="tiny muted">Switch between manager and server to preview permissions and service screens.</p></div>
+<div class="card"><div class="tiny muted">Role aware</div><strong id="roleBadge">Manager</strong><p class="tiny muted">Switch between manager and server to preview permissions and service screens.</p><button type="button" class="btn btn-secondary hidden" id="backToManager">Return to manager view</button></div>
 <div class="card"><div class="tiny muted">Offline</div><strong id="syncBadge">Local demo storage</strong><p class="tiny muted">Data stays in the browser for this prototype and can be exported or reimported.</p></div>
 <button class="statusbar" id="themeBtn"><span>Theme</span><strong id="themeLabel">Light</strong></button></aside>
 <main class="main">
-<div class="mobile"><button class="btn btn-secondary" id="menuBtn">Menu</button><div class="mobile-right"><div class="mobile-brand"><div><div id="mobileBrandName" style="font-weight:700">TableSomm</div><div class="tiny muted" id="mobileBrandSubtitle">Manager + server workspace</div></div><img id="mobileBrandLogo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Restaurant logo" style="display:block"></div></div></div>
-<section id="view-overview"><div class="hero"><div class="hero-grid"><div><div class="inline"><span class="pill" id="heroBrandPill" style="background:rgba(255,255,255,.14);color:#fff7f8">TableSomm</span><span class="pill" style="background:rgba(255,255,255,.14);color:#fff7f8">TableSomm</span><span class="pill" style="background:rgba(255,255,255,.14);color:#fff7f8">Menu-first pairing flow</span></div><div class="top" style="margin:var(--s5) 0 0"><div><h2>Start with the menu, then pour with confidence.</h2><p>This version centers the restaurant's dinner and wine menus so servers can move from dish to bottle faster, with a richer wine-toned look that feels closer to a sommelier tool than a dashboard.</p></div></div><div class="inline"><div class="hero-stat"><div class="tiny">Dinner loaded</div><strong id="kpiDishesHero">0</strong><div class="tiny">featured dishes</div></div><div class="hero-stat"><div class="tiny">Wine list loaded</div><strong id="kpiWinesHero">0</strong><div class="tiny">glass + bottle picks</div></div><div class="hero-stat"><div class="tiny">Service tracked</div><strong id="kpiEventsHero">0</strong><div class="tiny">pairing events</div></div></div></div><div class="hero-logo"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" id="heroBrandLogo" alt="Restaurant logo on landing page"></div></div></div><div class="top" style="margin-top:var(--s6)"><div><h2>Menu overview</h2><p>The app opens with the restaurant's current menu context — including raw bar, shellfish, sushi, entree, and steak selections — alongside the active wine program.</p></div><div class="inline"><span class="pill priority">Menu-first UI</span><span class="pill">Wine color theme</span><span class="pill good">Guest bottle mode</span></div></div><div class="grid g3"><div class="panel kpi"><div class="tiny muted">Active wines</div><strong id="kpiWines">0</strong><div class="tiny muted">Synced to library</div></div><div class="panel kpi"><div class="tiny muted">Priority wines</div><strong id="kpiPriority">0</strong><div class="tiny muted">Featured in service</div></div><div class="panel kpi"><div class="tiny muted">Saved pairing events</div><strong id="kpiEvents">0</strong><div class="tiny muted">Used for analytics</div></div></div><div class="grid g2" style="margin-top:var(--s5)"><div class="panel"><h3>Deployment path</h3><p class="muted">This version includes a Supabase-ready config panel so you can later add auth, row-based permissions, and live cloud data without redesigning the product.</p><div class="hero-note">Recommended production stack: Supabase Auth + Postgres for role-based access, Row Level Security for location-scoped records, and IndexedDB or local browser storage for offline-first drafts.</div></div><div class="panel"><h3>Priority campaign</h3><p class="muted">Managers can set a campaign label and apply a global boost to selected wines during service.</p><div class="form2"><label>Campaign name<input id="campaignName" placeholder="Coastal reserve push"></label><label>Boost amount<select id="campaignBoost"><option value="1">Low</option><option value="3" selected>Medium</option><option value="5">High</option></select></label></div><div class="inline" style="margin-top:var(--s4)"><button class="btn btn-primary" id="saveCampaign">Save campaign</button><span class="tiny muted" id="campaignStatus">No active campaign.</span></div></div></div></section>
+<div class="mobile"><button class="btn btn-secondary" id="menuBtn" aria-controls="sidebar" aria-expanded="false">Menu</button><div class="mobile-right"><div class="mobile-brand"><div><div id="mobileBrandName" style="font-weight:700">Sommelier</div><div class="tiny muted" id="mobileBrandSubtitle">Manager + server workspace</div></div><img id="mobileBrandLogo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Restaurant logo" style="display:block"></div></div></div>
+<div class="save-warning hidden" id="saveWarning" role="alert"><span id="saveWarningText"></span><button type="button" class="btn btn-secondary" id="saveWarningBackup">Download backup</button></div>
+<section id="view-overview"><div class="hero"><div class="hero-grid"><div><div class="inline"><span class="pill" id="heroBrandPill" style="background:rgba(255,255,255,.14);color:#fff7f8">Sommelier</span><span class="pill" id="heroProductPill" style="background:rgba(255,255,255,.14);color:#fff7f8">Sommelier</span><span class="pill" style="background:rgba(255,255,255,.14);color:#fff7f8">Menu-first pairing flow</span></div><div class="top" style="margin:var(--s5) 0 0"><div><h2>Start with the menu, then pour with confidence.</h2><p>This version centers the restaurant's dinner and wine menus so servers can move from dish to bottle faster, with a richer wine-toned look that feels closer to a sommelier tool than a dashboard.</p></div></div><div class="inline"><div class="hero-stat"><div class="tiny">Dinner loaded</div><strong id="kpiDishesHero">0</strong><div class="tiny">featured dishes</div></div><div class="hero-stat"><div class="tiny">Wine list loaded</div><strong id="kpiWinesHero">0</strong><div class="tiny">glass + bottle picks</div></div><div class="hero-stat"><div class="tiny">Service tracked</div><strong id="kpiEventsHero">0</strong><div class="tiny">pairing events</div></div></div></div><div class="hero-logo"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" id="heroBrandLogo" alt="Restaurant logo on landing page"></div></div></div><div class="top" style="margin-top:var(--s6)"><div><h2>Menu overview</h2><p>The app opens with the restaurant's current menu context alongside the active wine program.</p></div><div class="inline"><span class="pill priority">Menu-first UI</span><span class="pill">Wine color theme</span><span class="pill good">Guest bottle mode</span></div></div><div class="grid g3"><div class="panel kpi"><div class="tiny muted">Active wines</div><strong id="kpiWines">0</strong><div class="tiny muted">Synced to library</div></div><div class="panel kpi"><div class="tiny muted">Priority wines</div><strong id="kpiPriority">0</strong><div class="tiny muted">Featured in service</div></div><div class="panel kpi"><div class="tiny muted">Saved pairing events</div><strong id="kpiEvents">0</strong><div class="tiny muted">Used for analytics</div></div></div><div class="grid g2" style="margin-top:var(--s5)"><div class="panel"><h3>Deployment path</h3><p class="muted">This version includes a Supabase-ready config panel so you can later add auth, row-based permissions, and live cloud data without redesigning the product.</p><div class="hero-note">Recommended production stack: Supabase Auth + Postgres for role-based access, Row Level Security for location-scoped records, and IndexedDB or local browser storage for offline-first drafts.</div></div><div class="panel"><h3>Priority campaign</h3><p class="muted">Managers can set a campaign label and apply a global boost to selected wines during service.</p><div class="form2"><label>Campaign name<input id="campaignName" placeholder="Coastal reserve push"></label><label>Boost amount<select id="campaignBoost"><option value="1">Low</option><option value="3" selected>Medium</option><option value="5">High</option></select></label></div><div class="inline" style="margin-top:var(--s4)"><button class="btn btn-primary" id="saveCampaign">Save campaign</button><span class="tiny muted" id="campaignStatus">No active campaign.</span></div></div></div></section>
 <section id="view-service" class="hidden"><div class="top"><div><h2>Service mode</h2><p>Servers can pair the current menu to in-house wines or enter a guest-brought bottle and get menu pairings plus a quick shareable summary.</p></div></div><div class="grid g2"><div class="panel"><div class="pref-block" style="margin-top:0;margin-bottom:var(--s4)"><div class="pref-label">Meal service</div><div class="chip-row" id="serviceMenuChips" role="radiogroup" aria-label="Lunch or Dinner service"><button type="button" class="chip chip-occasion" data-srv-menu="lunch" aria-pressed="false">Lunch</button><button type="button" class="chip chip-occasion" data-srv-menu="dinner" aria-pressed="true">Dinner</button></div><div class="tiny muted" style="margin-top:.4rem" id="serviceMenuHint">Choose Lunch or Dinner service. The dish list and recommendations below come from the selected menu.</div></div><div class="form3"><label>Dish<select id="dishSelect"></select></label><label>Guest style<select id="guestStyle"><option value="any">No preference</option><option value="light">Light</option><option value="bold">Bold</option><option value="fruit">Fruit-forward</option><option value="classic">Classic</option></select></label><label>Budget<select id="budget"><option value="any">Any</option><option value="glass">By the glass</option><option value="under50">Under $50</option><option value="premium">Premium</option></select></label></div><div class="form2" style="margin-top:var(--s4)"><label>Service focus<select id="focus"><option value="balanced">Balanced</option><option value="priority">Move featured wines</option><option value="safe">Best guest fit</option></select></label><label>Table note <span class="optional-tag">(optional)</span><textarea id="tableNote" placeholder="Optional — free-text hospitality note. Birthday table, likes fuller reds, one guest avoids oak."></textarea></label></div><div class="pref-block"><div class="pref-label">Guest preferences</div><div class="chip-row" id="prefChips" role="group" aria-label="Guest preference chips"><button type="button" class="chip" data-pref="no-tannin" aria-pressed="false">No harsh tannins</button><button type="button" class="chip" data-pref="bold-reds" aria-pressed="false">Bold reds</button><button type="button" class="chip" data-pref="lighter" aria-pressed="false">Lighter wines</button><button type="button" class="chip" data-pref="buttery-chard" aria-pressed="false">Buttery Chardonnay</button><button type="button" class="chip" data-pref="dry" aria-pressed="false">Dry wines</button><button type="button" class="chip" data-pref="fruit-forward" aria-pressed="false">Fruit-forward wines</button><button type="button" class="chip" data-pref="budget" aria-pressed="false">Budget-conscious</button><button type="button" class="chip" data-pref="premium" aria-pressed="false">Premium experience</button><button type="button" class="chip chip-commercial" data-pref="bottle-preferred" aria-pressed="false">Bottle Preferred</button><button type="button" class="chip" data-pref="other" aria-pressed="false" aria-controls="prefOtherWrap" aria-expanded="false">+ Other</button></div><div class="pref-other-wrap" id="prefOtherWrap"><label for="prefOtherInput" class="pref-label" style="margin-bottom:.35rem;display:block">Custom guest preference</label><input id="prefOtherInput" type="text" placeholder="e.g. loves Spanish reds, allergic to sulfites, prefers low alcohol" aria-label="Custom guest preference"><div class="pref-other-hint">Free-text — feeds the same parser as the table note and influences ranking and pairing notes.</div></div></div><div class="pref-block"><div class="pref-label">Occasion / context</div><div class="chip-row" id="occasionChips" role="radiogroup" aria-label="Occasion chips"><button type="button" class="chip chip-occasion" data-occasion="birthday" aria-pressed="false">Birthday</button><button type="button" class="chip chip-occasion" data-occasion="anniversary" aria-pressed="false">Anniversary</button><button type="button" class="chip chip-occasion" data-occasion="date-night" aria-pressed="false">Date night</button><button type="button" class="chip chip-occasion" data-occasion="business" aria-pressed="false">Business meal</button><button type="button" class="chip chip-occasion" data-occasion="corporate" aria-pressed="false">Corporate dinner</button><button type="button" class="chip chip-occasion" data-occasion="celebration" aria-pressed="false">Celebration</button><button type="button" class="chip chip-occasion" data-occasion="casual-family" aria-pressed="false">Casual family dining</button></div></div><div class="inline" style="margin-top:var(--s4)"><button class="btn btn-primary" id="pairBtn">Log recommendation</button><button class="btn btn-secondary" id="simulateSale">Mark top choice sold</button><button class="btn btn-ghost" id="clearPrefs" type="button">Clear preferences</button></div><div class="mgr-accordion" data-acc="guest-bottle" style="margin-top:var(--s5)"><button type="button" class="mgr-acc-header" id="accHeaderGuestBottle" aria-expanded="false" aria-controls="accBodyGuestBottle"><span class="mgr-acc-title"><strong>Guest Bottle Entry</strong><span class="mgr-acc-sub">Match a wine brought in by a guest to the live menu.</span></span><span class="mgr-acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button><div class="mgr-acc-body" id="accBodyGuestBottle" role="region" aria-labelledby="accHeaderGuestBottle"><p class="muted" style="margin-top:0">Enter a wine brought in by a guest and match it to the live menu.</p><div class="form2"><label>Wine name<input id="guestWineName" placeholder="2019 Barolo"></label><label>Varietal<input id="guestWineVarietal" placeholder="Nebbiolo"></label></div><div class="form3" style="margin-top:var(--s4)"><label>Region<input id="guestWineRegion" placeholder="Piedmont"></label><label>Color<select id="guestWineColor"><option>Red</option><option>White</option><option>Rosé</option><option>Sparkling</option></select></label><label>Body<select id="guestWineBody"><option>Light</option><option>Medium</option><option selected>Full</option></select></label></div><div class="form3" style="margin-top:var(--s4)"><label>Acidity<input id="guestWineAcidity" type="number" min="1" max="5" value="4"></label><label>Tannin<input id="guestWineTannin" type="number" min="1" max="5" value="4"></label><label>Sweetness<input id="guestWineSweetness" type="number" min="1" max="5" value="1"></label></div><div class="form2" style="margin-top:var(--s4)"><label>Flavor or pairing tags<input id="guestWineTags" placeholder="beef, truffle, earthy, cherry"></label><label>Notes<textarea id="guestWineNotes" placeholder="Structured red with rose, cherry, tannin, and bright acidity."></textarea></label></div><div class="inline" style="margin-top:var(--s4)"><button class="btn btn-primary" id="guestWinePairBtn">Pair guest bottle</button><button class="btn btn-secondary" id="guestWineSample">Load sample bottle</button></div></div></div></div><div class="panel"><h3>Recommendations</h3><p class="muted">The top cards include a table-ready script plus the reasons behind the ranking.</p><div id="recs" class="list"></div><div class="panel" style="margin-top:var(--s5);padding:var(--s4)"><h3>Guest bottle results</h3><p class="muted">Menu dishes that best fit the guest bottle, plus a quick spoken summary.</p><div id="guestBottleResults" class="list"><div class="tiny muted">No guest bottle analyzed yet.</div></div></div></div></div></section>
-<section id="view-manager" class="hidden"><div class="top"><div><h2>Manager workspace</h2><p>Update wines and menu items, import files, assign featured flags, adjust priority, and control what the service team sees.</p></div><div class="inline"><button class="btn btn-secondary" id="exportBtn">Export data</button><button class="btn btn-secondary" id="seedBtn">Reset sample data</button></div></div><div class="mgr-accordion" data-acc="wine"><button type="button" class="mgr-acc-header" id="accHeaderWine" aria-expanded="false" aria-controls="accBodyWine"><span class="mgr-acc-title"><strong>Wine Menu</strong><span class="mgr-acc-sub">Import the wine list and add or edit individual wines.</span></span><span class="mgr-acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button><div class="mgr-acc-body" id="accBodyWine" role="region" aria-labelledby="accHeaderWine"><div class="grid g2"><div class="panel"><h3>Wine Selection</h3><p class="muted">Import JSON or CSV, or send a PDF or photo of the wine list to the parser and we will pull out the wines for you. Imported records replace the current library in this prototype.</p><label>Import file<input type="file" id="fileInput" accept=".json,.csv,.pdf,.png,.jpg,.jpeg,.webp,image/*"></label><div class="tiny muted" style="margin-top:var(--s2)">PDF/image parsing can take 1–4 minutes. Please keep this page open while we extract the menu.</div><div class="parse-progress" id="wineParseProgress" role="status" aria-live="polite"><span class="parse-spinner" aria-hidden="true"></span><span id="wineParseProgressText">Parsing... elapsed 0:00</span></div><div class="inline" style="margin-top:var(--s4)"><button class="btn btn-secondary" id="templateBtn">Download template</button><span id="importStatus" class="tiny muted">No file imported.</span></div><div class="hero-note" style="margin-top:var(--s4)">Fields: name, varietal, region, color, body, acidity, tannin, sweetness, oak, priceBottle, byGlass, inventory, priority, featured, notes, pairingTags.</div></div><div class="panel"><h3>Add or update a wine</h3><form id="wineForm"><input type="hidden" id="wineId"><div class="form2"><label>Wine<select id="wineSelect"></select></label><label>Name<input id="wineName" required></label></div><div class="form2"><label>Varietal<input id="wineVarietal" required></label><label>Region<input id="wineRegion"></label></div><div class="form2"><label>Color<select id="wineColor"><option>Red</option><option>White</option><option>Rosé</option><option>Sparkling</option></select></label><label>Body<select id="wineBody"><option>Light</option><option>Medium</option><option>Full</option></select></label></div><div class="form3"><label>Acidity<input id="wineAcidity" type="number" min="1" max="5" value="3"></label><label>Tannin<input id="wineTannin" type="number" min="1" max="5" value="2"></label><label>Sweetness<input id="wineSweetness" type="number" min="1" max="5" value="1"></label></div><div class="form3"><label>Oak<input id="wineOak" type="number" min="1" max="5" value="2"></label><label>Bottle price<input id="winePriceBottle" type="number" min="0" value="54"></label><label>Glass price<input id="winePriceGlass" type="number" min="0" step="0.5" value="16"></label></div><div class="form3"><label>Inventory<input id="wineInventory" type="number" min="0" value="12"></label><label>By the glass<select id="wineByGlass"><option value="true">Yes</option><option value="false">No</option></select></label><label>Priority<select id="winePriority"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label><label>Featured<select id="wineFeatured"><option value="false">No</option><option value="true">Yes</option></select></label></div><label>Pairing tags<input id="wineTags" placeholder="beef, shellfish, cream"></label><label>Server notes<textarea id="wineNotes"></textarea></label><div class="inline" style="margin-top:var(--s4)"><button class="btn btn-primary" type="submit">Save wine</button><button class="btn btn-secondary" type="button" id="clearWine">Clear</button></div></form></div></div></div></div><div class="mgr-accordion" data-acc="dinner"><button type="button" class="mgr-acc-header" id="accHeaderDinner" aria-expanded="false" aria-controls="accBodyDinner"><span class="mgr-acc-title"><strong>Meal Menu</strong><span class="mgr-acc-sub">Import Lunch and Dinner menus separately. The wine list is shared.</span></span><span class="mgr-acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button><div class="mgr-acc-body" id="accBodyDinner" role="region" aria-labelledby="accHeaderDinner"><div class="pref-block" style="margin-top:0;margin-bottom:var(--s4)"><div class="pref-label">Active meal menu</div><div class="chip-row" id="mgrMenuChips" role="radiogroup" aria-label="Active meal menu"><button type="button" class="chip chip-occasion" data-mgr-menu="lunch" aria-pressed="false">Lunch</button><button type="button" class="chip chip-occasion" data-mgr-menu="dinner" aria-pressed="true">Dinner</button></div><div class="tiny muted" style="margin-top:.4rem" id="mgrMenuHint">Import targets and the dish list below apply to the selected menu. Wines are shared across both.</div></div><div class="panel"><h3 id="mealMenuImportTitle">Dinner Menu Import</h3><p class="muted">Upload dishes in JSON or CSV, or send a PDF or photo of the menu to the parser and we will pull out the dishes for you.</p><div class="grid g2"><div><label><span id="menuFileInputLabel">Import Dinner menu file</span><input type="file" id="menuFileInput" accept=".json,.csv,.pdf,.png,.jpg,.jpeg,.webp,image/*"></label><div class="tiny muted" style="margin-top:var(--s2)">PDF/image parsing can take 1–4 minutes. Please keep this page open while we extract the menu.</div><div class="parse-progress" id="menuParseProgress" role="status" aria-live="polite"><span class="parse-spinner" aria-hidden="true"></span><span id="menuParseProgressText">Parsing... elapsed 0:00</span></div><div class="inline" style="margin-top:var(--s4)"><button class="btn btn-secondary" id="menuTemplateBtn">Download menu template</button><span id="menuImportStatus" class="tiny muted">No menu file imported.</span></div><div class="hero-note" style="margin-top:var(--s4)">Fields: name, protein, style, tags. Example tags: beef, seafood, mushroom, cream, citrus, rich.</div></div><div><form id="dishForm"><input type="hidden" id="dishId"><div class="form2"><label>Meal<select id="dishSelectManage"></select></label><label>Dish name<input id="dishName" required></label></div><div class="form3"><label>Protein<select id="dishProtein"><option>beef</option><option>seafood</option><option>chicken</option><option>duck</option><option>vegetarian</option><option>pork</option></select></label><label>Style<select id="dishStyle"><option>classic</option><option>light</option><option>bold</option><option>fruit</option></select></label><label>Meal price<input id="dishPrice" type="number" min="0" step="0.01" value="32"></label></div><div class="form2"><label>Tags<input id="dishTags" placeholder="beef, rich, classic"></label><div></div></div><div class="inline" style="margin-top:var(--s4)"><button class="btn btn-primary" type="submit">Save dish</button><button class="btn btn-secondary" type="button" id="clearDish">Clear</button></div></form></div></div></div></div></div><div class="mgr-accordion" data-acc="reports"><button type="button" class="mgr-acc-header" id="accHeaderReports" aria-expanded="false" aria-controls="accBodyReports"><span class="mgr-acc-title"><strong>Reports</strong><span class="mgr-acc-sub">Generate the manager report and print or save as PDF.</span></span><span class="mgr-acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button><div class="mgr-acc-body" id="accBodyReports" role="region" aria-labelledby="accHeaderReports"><div class="panel" id="wineLibraryPanel" hidden aria-hidden="true" style="display:none !important;margin-top:0"><div class="inline"><input id="searchWine" placeholder="Search library" value=""><select id="filterWine"><option value="all">All wines</option><option value="featured">Featured only</option><option value="glass">By the glass</option></select></div><div id="wineList" class="list" style="margin-top:var(--s4)"></div></div><div class="panel" id="managerReportPanel" style="margin-top:var(--s5)"><div class="top" style="margin-bottom:var(--s4)"><div><h3 style="margin:0">Manager Report &amp; Wine List Recommendations</h3><p class="muted" style="margin:.25rem 0 0">Generate a comprehensive, printable report that compares your current wine list against canonical pairings for the dishes on your menu. The report identifies gaps, recommends additions, and highlights your strongest pairings — all dynamically based on your imported meals and imported wine list.</p></div></div><div class="inline"><button class="btn btn-primary" id="generateReportBtn">Generate report</button><button class="btn btn-secondary" id="printReportBtn">Print / Save as PDF</button><button class="btn btn-ghost" id="hideReportBtn">Hide report</button><span class="tiny muted" id="reportStatus">No report generated yet.</span></div><div id="reportContent" aria-live="polite"></div></div></div></div></section>
+<section id="view-manager" class="hidden"><div class="top"><div><h2>Manager workspace</h2><p>Update wines and menu items, import files, assign featured flags, adjust priority, and control what the service team sees.</p></div><div class="inline"><button class="btn btn-secondary" id="exportBtn">Export data</button><button class="btn btn-secondary" id="restoreBtn">Restore backup</button><input type="file" id="restoreInput" class="hidden" accept=".json,application/json" aria-label="Backup file"><button class="btn btn-secondary" id="seedBtn">Reset sample data</button><button class="btn btn-ghost hidden" id="undoAll" data-undo>Undo</button><span class="tiny muted" id="backupStatus" role="status"></span></div></div><div class="mgr-accordion" data-acc="wine"><button type="button" class="mgr-acc-header" id="accHeaderWine" aria-expanded="false" aria-controls="accBodyWine"><span class="mgr-acc-title"><strong>Wine Menu</strong><span class="mgr-acc-sub">Import the wine list and add or edit individual wines.</span></span><span class="mgr-acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button><div class="mgr-acc-body" id="accBodyWine" role="region" aria-labelledby="accHeaderWine"><div class="grid g2"><div class="panel"><h3>Wine Selection</h3><p class="muted">Import JSON or CSV, or send a PDF or photo of the wine list to the parser and we will pull out the wines for you. You review everything before it is saved, then choose to replace or merge. To combine several photos of one list, select them together.</p><label>Import file<input type="file" id="fileInput" accept=".json,.csv,.pdf,.png,.jpg,.jpeg,.webp,.gif,application/json,text/csv,application/pdf,image/png,image/jpeg,image/webp,image/gif" multiple></label><div class="tiny muted" style="margin-top:var(--s2)">PDF/image parsing can take 1–4 minutes. Please keep this page open while we extract the menu.</div><div class="parse-progress" id="wineParseProgress" role="status" aria-live="polite"><span class="parse-spinner" aria-hidden="true"></span><span id="wineParseProgressText">Parsing... elapsed 0:00</span><button type="button" class="btn btn-ghost" data-cancel-parse>Cancel</button></div><div class="inline" style="margin-top:var(--s4)"><button class="btn btn-secondary" id="templateBtn">Download template</button><span id="importStatus" class="tiny muted" role="status">No file imported.</span><button type="button" class="btn btn-ghost hidden" id="undoWine" data-undo>Undo last import</button></div><div class="hero-note" style="margin-top:var(--s4)">Fields: name, varietal, region, color, body, acidity, tannin, sweetness, oak, priceBottle, byGlass, inventory, priority, featured, notes, pairingTags.</div></div><div class="panel"><h3>Add or update a wine</h3><form id="wineForm"><input type="hidden" id="wineId"><div class="form2"><label>Wine<select id="wineSelect"></select></label><label>Name<input id="wineName" required></label></div><div class="form2"><label>Varietal<input id="wineVarietal" required></label><label>Region<input id="wineRegion"></label></div><div class="form2"><label>Color<select id="wineColor"><option>Red</option><option>White</option><option>Rosé</option><option>Sparkling</option><option>Orange</option><option>Dessert</option></select></label><label>Body<select id="wineBody"><option>Light</option><option>Medium</option><option>Full</option></select></label></div><div class="form3"><label>Acidity<input id="wineAcidity" type="number" min="1" max="5" value="3"></label><label>Tannin<input id="wineTannin" type="number" min="1" max="5" value="2"></label><label>Sweetness<input id="wineSweetness" type="number" min="1" max="5" value="1"></label></div><div class="form3"><label>Oak<input id="wineOak" type="number" min="1" max="5" value="2"></label><label>Bottle price<input id="winePriceBottle" type="number" min="0" step="0.01" placeholder="Not set"></label><label>Glass price<input id="winePriceGlass" type="number" min="0" step="0.01" placeholder="Not set"></label></div><div class="form3"><label>Inventory<input id="wineInventory" type="number" min="0" placeholder="Not tracked"></label><label>By the glass<select id="wineByGlass"><option value="true">Yes</option><option value="false">No</option></select></label><label>Priority<select id="winePriority"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label><label>Featured<select id="wineFeatured"><option value="false">No</option><option value="true">Yes</option></select></label></div><label>Pairing tags<input id="wineTags" placeholder="beef, shellfish, cream"></label><label>Server notes<textarea id="wineNotes"></textarea></label><div class="inline" style="margin-top:var(--s4)"><button class="btn btn-primary" type="submit">Save wine</button><button class="btn btn-secondary" type="button" id="clearWine">Clear</button></div></form></div></div></div></div><div class="mgr-accordion" data-acc="dinner"><button type="button" class="mgr-acc-header" id="accHeaderDinner" aria-expanded="false" aria-controls="accBodyDinner"><span class="mgr-acc-title"><strong>Meal Menu</strong><span class="mgr-acc-sub">Import Lunch and Dinner menus separately. The wine list is shared.</span></span><span class="mgr-acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button><div class="mgr-acc-body" id="accBodyDinner" role="region" aria-labelledby="accHeaderDinner"><div class="pref-block" style="margin-top:0;margin-bottom:var(--s4)"><div class="pref-label">Active meal menu</div><div class="chip-row" id="mgrMenuChips" role="radiogroup" aria-label="Active meal menu"><button type="button" class="chip chip-occasion" data-mgr-menu="lunch" aria-pressed="false">Lunch</button><button type="button" class="chip chip-occasion" data-mgr-menu="dinner" aria-pressed="true">Dinner</button></div><div class="tiny muted" style="margin-top:.4rem" id="mgrMenuHint">Import targets and the dish list below apply to the selected menu. Wines are shared across both.</div></div><div class="panel"><h3 id="mealMenuImportTitle">Dinner Menu Import</h3><p class="muted">Upload dishes in JSON or CSV, or send a PDF or photo of the menu to the parser and we will pull out the dishes for you. You review everything before it is saved. To combine several photos of one menu, select them together.</p><div class="grid g2"><div><label><span id="menuFileInputLabel">Import Dinner menu file</span><input type="file" id="menuFileInput" accept=".json,.csv,.pdf,.png,.jpg,.jpeg,.webp,.gif,application/json,text/csv,application/pdf,image/png,image/jpeg,image/webp,image/gif" multiple></label><div class="tiny muted" style="margin-top:var(--s2)">PDF/image parsing can take 1–4 minutes. Please keep this page open while we extract the menu.</div><div class="parse-progress" id="menuParseProgress" role="status" aria-live="polite"><span class="parse-spinner" aria-hidden="true"></span><span id="menuParseProgressText">Parsing... elapsed 0:00</span><button type="button" class="btn btn-ghost" data-cancel-parse>Cancel</button></div><div class="inline" style="margin-top:var(--s4)"><button class="btn btn-secondary" id="menuTemplateBtn">Download menu template</button><span id="menuImportStatus" class="tiny muted" role="status">No menu file imported.</span><button type="button" class="btn btn-ghost hidden" id="undoMenu" data-undo>Undo last import</button></div><div class="hero-note" style="margin-top:var(--s4)">Fields: name, protein, style, tags. Example tags: beef, seafood, mushroom, cream, citrus, rich.</div></div><div><form id="dishForm"><input type="hidden" id="dishId"><div class="form2"><label>Meal<select id="dishSelectManage"></select></label><label>Dish name<input id="dishName" required></label></div><div class="form3"><label>Protein<select id="dishProtein"><option>beef</option><option>seafood</option><option>chicken</option><option>duck</option><option>vegetarian</option><option>pork</option><option>poultry</option><option>lamb</option></select></label><label>Style<select id="dishStyle"><option>classic</option><option>light</option><option>bold</option><option>fruit</option><option>rich</option><option>spicy</option></select></label><label>Meal price<input id="dishPrice" type="number" min="0" step="0.01" placeholder="Not set"></label></div><div class="form2"><label>Tags<input id="dishTags" placeholder="beef, rich, classic"></label><div></div></div><div class="inline" style="margin-top:var(--s4)"><button class="btn btn-primary" type="submit">Save dish</button><button class="btn btn-secondary" type="button" id="clearDish">Clear</button></div></form></div></div></div></div></div><div class="mgr-accordion" data-acc="reports"><button type="button" class="mgr-acc-header" id="accHeaderReports" aria-expanded="false" aria-controls="accBodyReports"><span class="mgr-acc-title"><strong>Reports</strong><span class="mgr-acc-sub">Generate the manager report and print or save as PDF.</span></span><span class="mgr-acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button><div class="mgr-acc-body" id="accBodyReports" role="region" aria-labelledby="accHeaderReports"><div class="panel" id="wineLibraryPanel" hidden aria-hidden="true" style="display:none !important;margin-top:0"><div class="inline"><input id="searchWine" placeholder="Search library" value=""><select id="filterWine"><option value="all">All wines</option><option value="featured">Featured only</option><option value="glass">By the glass</option></select></div><div id="wineList" class="list" style="margin-top:var(--s4)"></div></div><div class="panel" id="managerReportPanel" style="margin-top:var(--s5)"><div class="top" style="margin-bottom:var(--s4)"><div><h3 style="margin:0">Manager Report &amp; Wine List Recommendations</h3><p class="muted" style="margin:.25rem 0 0">Generate a comprehensive, printable report that compares your current wine list against canonical pairings for the dishes on your menu. The report identifies gaps, recommends additions, and highlights your strongest pairings — all dynamically based on your imported meals and imported wine list.</p></div></div><div class="inline"><button class="btn btn-primary" id="generateReportBtn">Generate report</button><button class="btn btn-secondary" id="printReportBtn">Print / Save as PDF</button><button class="btn btn-ghost" id="hideReportBtn">Hide report</button><span class="tiny muted" id="reportStatus">No report generated yet.</span></div><div id="reportContent" aria-live="polite"></div></div></div></div></section>
 <section id="view-analytics" class="hidden"><div class="top"><div><h2>Analytics</h2><p>Track which wines are recommended most often, which ones sell, and how much the priority campaign is influencing outcomes.</p></div></div><div class="grid g3"><div class="panel kpi"><div class="tiny muted">Top recommended</div><strong id="topReco">—</strong><div class="tiny muted">Most frequent first result</div></div><div class="panel kpi"><div class="tiny muted">Top sold</div><strong id="topSold">—</strong><div class="tiny muted">Marked sold in demo</div></div><div class="panel kpi"><div class="tiny muted">Campaign influenced</div><strong id="campaignHit">0%</strong><div class="tiny muted">Top picks with featured boost</div></div></div><div class="panel" style="margin-top:var(--s5)"><h3>Recent pairing events</h3><div class="table"><table><thead><tr><th>Time</th><th>Dish</th><th>Top wine</th><th>Score</th><th>Campaign</th></tr></thead><tbody id="eventRows"></tbody></table></div></div></section>
 <section id="view-settings" class="hidden"><div class="top"><div><h2>Settings</h2><p>Prepare this prototype for production by adding authentication, role-based data access, and cloud sync configuration.</p></div></div><div class="panel" style="margin-bottom:var(--s5)"><h3>Restaurant branding</h3><p class="muted">Upload the restaurant name and logo so the app always shows the correct brand.</p><div class="form2"><label>Restaurant name<input id="restaurantName" placeholder="The Ranch Table"></label><label>Brand subtitle<input id="restaurantSubtitle" placeholder="Restaurant wine pairing assistant"></label></div><label style="margin-top:var(--s4)">Logo image<input id="restaurantLogo" type="file" accept="image/*"></label><div class="inline" style="margin-top:var(--s4)"><button class="btn btn-primary" id="saveBranding">Save branding</button><button class="btn btn-secondary" id="clearLogo">Remove logo</button><span class="tiny muted" id="brandingStatus">Using default branding.</span></div></div><div class="grid g2"><div class="panel"><h3>Role preview</h3><p class="muted">Switching to server hides manager workflows and keeps the pairing interface front and center.</p><div class="inline"><button class="btn btn-primary" id="managerRole">Manager view</button><button class="btn btn-secondary" id="serverRole">Server view</button></div></div><div class="panel"><h3>Backend setup</h3><p class="muted">Store your project URL and public key to connect a future hosted build.</p><div class="form2"><label>Supabase URL<input id="sbUrl" placeholder="https://project.supabase.co"></label><label>Anon key<input id="sbKey" placeholder="public anon key"></label></div><label style="margin-top:var(--s4)">Location or restaurant ID<input id="locationId" placeholder="rancho-sm-main"></label><div class="inline" style="margin-top:var(--s4)"><button class="btn btn-primary" id="saveSettings">Save settings</button><span class="tiny muted" id="settingsStatus">Not configured.</span></div></div></div><div class="panel" style="margin-top:var(--s5)"><h3>Production notes</h3><div class="table"><table><thead><tr><th>Area</th><th>Recommended v3 approach</th></tr></thead><tbody><tr><td>Login</td><td>Use email or magic link auth with role records for manager and server access.</td></tr><tr><td>Data security</td><td>Use row-level policies so each restaurant only sees its own wines, dishes, and analytics.</td></tr><tr><td>Offline mode</td><td>Cache static assets and store draft updates in IndexedDB or local browser storage until sync succeeds.</td></tr><tr><td>POS sync</td><td>Connect inventory and sales signals from restaurant systems that expose APIs or middleware.</td></tr></tbody></table></div></div></section>
 </main></div>
+<dialog class="review" id="reviewDialog" aria-labelledby="reviewTitle"><div class="review-head"><h2 id="reviewTitle">Review import</h2><p class="tiny muted" id="reviewSummary" role="status"></p></div><div class="review-body"><div class="review-warn hidden" id="reviewWarnings"></div><label class="review-check" style="margin-bottom:var(--s3)"><input type="checkbox" id="reviewFlaggedOnly"> Show flagged items only</label><div id="reviewRows"></div></div><div class="review-foot"><fieldset class="review-modes"><legend class="tiny muted">How should this be saved?</legend><label><input type="radio" name="reviewMode" value="replace"> <span id="replaceLabel">Replace</span></label><label><input type="radio" name="reviewMode" value="merge"> <span id="mergeLabel">Merge</span></label></fieldset><div class="inline"><button type="button" class="btn btn-primary" id="reviewConfirm">Import</button><button type="button" class="btn btn-secondary" id="reviewCancel">Cancel</button><span class="tiny muted" id="reviewBlock" role="alert"></span></div></div></dialog>
 <script>
-const seed=()=>({role:'manager',campaign:{name:'',boost:3},settings:{sbUrl:'',sbKey:'',locationId:''},branding:{name:'TableSomm',subtitle:'Manager + server workspace',logo:''},events:[],dishes:[{id:'d1',name:'Clam Chowder',tags:['shellfish','bacon','cream','classic'],protein:'seafood',style:'classic'},{id:'d2',name:'Lobster Bisque',tags:['lobster','cream','rich','classic'],protein:'seafood',style:'classic'},{id:'d3',name:'Crisp Calamari',tags:['fried','seafood','spice','light'],protein:'seafood',style:'light'},{id:'d4',name:'Wild Pacific Bigeye Tuna Poke',tags:['raw','tuna','soy','sesame'],protein:'seafood',style:'light'},{id:'d5',name:'King Salmon Roll',tags:['salmon','raw','citrus','light'],protein:'seafood',style:'light'},{id:'d6',name:'Wild Maryland Soft Shell Crab',tags:['crab','curry','rich','spice'],protein:'seafood',style:'bold'},{id:'d7',name:'Pan Seared Halibut',tags:['halibut','corn','chili','light'],protein:'seafood',style:'light'},{id:'d8',name:'Wild Ross Sea Chilean Sea Bass',tags:['sea bass','brown butter','rich','sage'],protein:'seafood',style:'classic'},{id:'d9',name:'Shrimp Scampi',tags:['shrimp','garlic','white wine','butter'],protein:'seafood',style:'classic'},{id:'d10',name:'Wild Eastern Sea Scallops',tags:['scallops','soy','brown butter','spice'],protein:'seafood',style:'classic'},{id:'d11',name:'Cioppino',tags:['shellfish','broth','tomato','classic'],protein:'seafood',style:'classic'},{id:'d12',name:'Filet Mignon',tags:['beef','rich','classic','steak'],protein:'beef',style:'bold'},{id:'d13',name:'Prime Ribeye',tags:['beef','rich','steak','bold'],protein:'beef',style:'bold'},{id:'d14',name:'Charcoal Grilled Organic Chicken',tags:['chicken','herb','savory','classic'],protein:'chicken',style:'classic'}],wines:[{id:'w1',name:'Mionetto Avantgarde Prosecco Brut',varietal:'Prosecco',region:'Treviso, Veneto, Italy',color:'Sparkling',body:'Light',acidity:4,tannin:1,sweetness:1,oak:1,priceBottle:51,byGlass:true,inventory:18,priority:4,featured:true,notes:'Bright citrus and fresh bubbles for oysters, calamari, and celebratory starts.',pairingTags:['shellfish','fried','light','citrus']},{id:'w2',name:'Scharffenberger Brut Rosé',varietal:'Sparkling Rosé',region:'Mendocino, California',color:'Sparkling',body:'Light',acidity:4,tannin:1,sweetness:1,oak:1,priceBottle:73,byGlass:true,inventory:9,priority:4,featured:false,notes:'Red fruit and brisk sparkle that works with lobster, crab, and richer seafood bites.',pairingTags:['lobster','crab','shellfish','rich']},{id:'w3',name:'Domaine Villaudière Sancerre',varietal:'Sauvignon Blanc',region:'Loire, France',color:'White',body:'Light',acidity:5,tannin:1,sweetness:1,oak:1,priceBottle:85,byGlass:true,inventory:12,priority:7,featured:true,notes:'Mineral, citrus-driven Sauvignon Blanc that shines with raw bar, halibut, and shellfish.',pairingTags:['oyster','shellfish','halibut','citrus']},{id:'w4',name:'Cloudy Bay Sauvignon Blanc',varietal:'Sauvignon Blanc',region:'Marlborough, New Zealand',color:'White',body:'Light',acidity:5,tannin:1,sweetness:1,oak:1,priceBottle:95,byGlass:true,inventory:8,priority:6,featured:false,notes:'Vibrant tropical citrus and herbs that match poke, sushi, scallops, and bright sauces.',pairingTags:['raw','tuna','sushi','scallops']},{id:'w5',name:'JM Brocard Sainte Claire Chablis',varietal:'Chardonnay',region:'Chablis, France',color:'White',body:'Medium',acidity:4,tannin:1,sweetness:1,oak:1,priceBottle:73,byGlass:true,inventory:10,priority:6,featured:true,notes:'Lean, saline Chardonnay with tension and lift for oysters, crab cake, and white fish.',pairingTags:['oyster','crab','white fish','classic']},{id:'w6',name:'Rombauer Chardonnay',varietal:'Chardonnay',region:'Carneros, California',color:'White',body:'Full',acidity:3,tannin:1,sweetness:1,oak:4,priceBottle:107,byGlass:true,inventory:7,priority:5,featured:false,notes:'Round, generous Chardonnay for lobster bisque, sea bass, and butter-driven dishes.',pairingTags:['lobster','cream','brown butter','rich']},{id:'w7',name:'Whispering Angel Rosé',varietal:'Rosé',region:'Côtes de Provence, France',color:'Rosé',body:'Light',acidity:4,tannin:1,sweetness:1,oak:1,priceBottle:59,byGlass:true,inventory:14,priority:3,featured:false,notes:'Dry rosé with lift and freshness that bridges shellfish, salads, and spicy seafood.',pairingTags:['salad','shellfish','spice','light']},{id:'w8',name:'Argyle Reserve Pinot Noir',varietal:'Pinot Noir',region:'Willamette Valley, Oregon',color:'Red',body:'Medium',acidity:4,tannin:2,sweetness:1,oak:2,priceBottle:81,byGlass:true,inventory:8,priority:5,featured:false,notes:'Silky Pinot with freshness for tuna, salmon, duck-adjacent dishes, and earthier seafood.',pairingTags:['tuna','salmon','earthy','classic']},{id:'w9',name:'Damilano Marghe Nebbiolo',varietal:'Nebbiolo',region:'Langhe, Piedmont, Italy',color:'Red',body:'Medium',acidity:4,tannin:4,sweetness:1,oak:2,priceBottle:63,byGlass:true,inventory:6,priority:4,featured:false,notes:'Structured and savory with enough acidity for richer fish and a natural fit for steak.',pairingTags:['steak','beef','savory','rich']},{id:'w10',name:'Duckhorn Napa Valley Cabernet Sauvignon',varietal:'Cabernet Sauvignon',region:'Napa Valley, California',color:'Red',body:'Full',acidity:3,tannin:5,sweetness:1,oak:4,priceBottle:123,byGlass:true,inventory:7,priority:8,featured:true,notes:'Classic Napa Cabernet built for filet, ribeye, and premium steak service.',pairingTags:['beef','steak','rich','bold']},{id:'w11',name:'Truchard Cabernet Sauvignon',varietal:'Cabernet Sauvignon',region:'Carneros, Napa, California',color:'Red',body:'Full',acidity:3,tannin:4,sweetness:1,oak:4,priceBottle:81,byGlass:true,inventory:9,priority:7,featured:true,notes:'Balanced Cabernet with enough grip for steak while staying flexible for savory dishes.',pairingTags:['beef','steak','classic','savory']},{id:'w12',name:'Stolpman Estate Syrah',varietal:'Syrah',region:'Ballard Canyon, Santa Barbara, California',color:'Red',body:'Full',acidity:3,tannin:4,sweetness:1,oak:3,priceBottle:71,byGlass:true,inventory:5,priority:5,featured:false,notes:'Peppery dark-fruited Syrah that can handle curry spice, char, and richer proteins.',pairingTags:['spice','char','rich','beef']}]});
-const KEY='cellar-service-v2'; let state=load(); migrateMenuState(state); installDishesAlias(state); const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||seed()}catch{return seed()}}
-function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+const seed=()=>({role:'manager',campaign:{name:'',boost:3},settings:{sbUrl:'',sbKey:'',locationId:''},branding:{name:'Sommelier',subtitle:'Manager + server workspace',logo:''},events:[],dishes:[{id:'d1',name:'Clam Chowder',tags:['shellfish','bacon','cream','classic'],protein:'seafood',style:'classic'},{id:'d2',name:'Lobster Bisque',tags:['lobster','cream','rich','classic'],protein:'seafood',style:'classic'},{id:'d3',name:'Crisp Calamari',tags:['fried','seafood','spice','light'],protein:'seafood',style:'light'},{id:'d4',name:'Wild Pacific Bigeye Tuna Poke',tags:['raw','tuna','soy','sesame'],protein:'seafood',style:'light'},{id:'d5',name:'King Salmon Roll',tags:['salmon','raw','citrus','light'],protein:'seafood',style:'light'},{id:'d6',name:'Wild Maryland Soft Shell Crab',tags:['crab','curry','rich','spice'],protein:'seafood',style:'bold'},{id:'d7',name:'Pan Seared Halibut',tags:['halibut','corn','chili','light'],protein:'seafood',style:'light'},{id:'d8',name:'Wild Ross Sea Chilean Sea Bass',tags:['sea bass','brown butter','rich','sage'],protein:'seafood',style:'classic'},{id:'d9',name:'Shrimp Scampi',tags:['shrimp','garlic','white wine','butter'],protein:'seafood',style:'classic'},{id:'d10',name:'Wild Eastern Sea Scallops',tags:['scallops','soy','brown butter','spice'],protein:'seafood',style:'classic'},{id:'d11',name:'Cioppino',tags:['shellfish','broth','tomato','classic'],protein:'seafood',style:'classic'},{id:'d12',name:'Filet Mignon',tags:['beef','rich','classic','steak'],protein:'beef',style:'bold'},{id:'d13',name:'Prime Ribeye',tags:['beef','rich','steak','bold'],protein:'beef',style:'bold'},{id:'d14',name:'Charcoal Grilled Organic Chicken',tags:['chicken','herb','savory','classic'],protein:'chicken',style:'classic'}],wines:[{id:'w1',name:'Mionetto Avantgarde Prosecco Brut',varietal:'Prosecco',region:'Treviso, Veneto, Italy',color:'Sparkling',body:'Light',acidity:4,tannin:1,sweetness:1,oak:1,priceBottle:51,byGlass:true,inventory:18,priority:4,featured:true,notes:'Bright citrus and fresh bubbles for oysters, calamari, and celebratory starts.',pairingTags:['shellfish','fried','light','citrus']},{id:'w2',name:'Scharffenberger Brut Rosé',varietal:'Sparkling Rosé',region:'Mendocino, California',color:'Sparkling',body:'Light',acidity:4,tannin:1,sweetness:1,oak:1,priceBottle:73,byGlass:true,inventory:9,priority:4,featured:false,notes:'Red fruit and brisk sparkle that works with lobster, crab, and richer seafood bites.',pairingTags:['lobster','crab','shellfish','rich']},{id:'w3',name:'Domaine Villaudière Sancerre',varietal:'Sauvignon Blanc',region:'Loire, France',color:'White',body:'Light',acidity:5,tannin:1,sweetness:1,oak:1,priceBottle:85,byGlass:true,inventory:12,priority:7,featured:true,notes:'Mineral, citrus-driven Sauvignon Blanc that shines with raw bar, halibut, and shellfish.',pairingTags:['oyster','shellfish','halibut','citrus']},{id:'w4',name:'Cloudy Bay Sauvignon Blanc',varietal:'Sauvignon Blanc',region:'Marlborough, New Zealand',color:'White',body:'Light',acidity:5,tannin:1,sweetness:1,oak:1,priceBottle:95,byGlass:true,inventory:8,priority:6,featured:false,notes:'Vibrant tropical citrus and herbs that match poke, sushi, scallops, and bright sauces.',pairingTags:['raw','tuna','sushi','scallops']},{id:'w5',name:'JM Brocard Sainte Claire Chablis',varietal:'Chardonnay',region:'Chablis, France',color:'White',body:'Medium',acidity:4,tannin:1,sweetness:1,oak:1,priceBottle:73,byGlass:true,inventory:10,priority:6,featured:true,notes:'Lean, saline Chardonnay with tension and lift for oysters, crab cake, and white fish.',pairingTags:['oyster','crab','white fish','classic']},{id:'w6',name:'Rombauer Chardonnay',varietal:'Chardonnay',region:'Carneros, California',color:'White',body:'Full',acidity:3,tannin:1,sweetness:1,oak:4,priceBottle:107,byGlass:true,inventory:7,priority:5,featured:false,notes:'Round, generous Chardonnay for lobster bisque, sea bass, and butter-driven dishes.',pairingTags:['lobster','cream','brown butter','rich']},{id:'w7',name:'Whispering Angel Rosé',varietal:'Rosé',region:'Côtes de Provence, France',color:'Rosé',body:'Light',acidity:4,tannin:1,sweetness:1,oak:1,priceBottle:59,byGlass:true,inventory:14,priority:3,featured:false,notes:'Dry rosé with lift and freshness that bridges shellfish, salads, and spicy seafood.',pairingTags:['salad','shellfish','spice','light']},{id:'w8',name:'Argyle Reserve Pinot Noir',varietal:'Pinot Noir',region:'Willamette Valley, Oregon',color:'Red',body:'Medium',acidity:4,tannin:2,sweetness:1,oak:2,priceBottle:81,byGlass:true,inventory:8,priority:5,featured:false,notes:'Silky Pinot with freshness for tuna, salmon, duck-adjacent dishes, and earthier seafood.',pairingTags:['tuna','salmon','earthy','classic']},{id:'w9',name:'Damilano Marghe Nebbiolo',varietal:'Nebbiolo',region:'Langhe, Piedmont, Italy',color:'Red',body:'Medium',acidity:4,tannin:4,sweetness:1,oak:2,priceBottle:63,byGlass:true,inventory:6,priority:4,featured:false,notes:'Structured and savory with enough acidity for richer fish and a natural fit for steak.',pairingTags:['steak','beef','savory','rich']},{id:'w10',name:'Duckhorn Napa Valley Cabernet Sauvignon',varietal:'Cabernet Sauvignon',region:'Napa Valley, California',color:'Red',body:'Full',acidity:3,tannin:5,sweetness:1,oak:4,priceBottle:123,byGlass:true,inventory:7,priority:8,featured:true,notes:'Classic Napa Cabernet built for filet, ribeye, and premium steak service.',pairingTags:['beef','steak','rich','bold']},{id:'w11',name:'Truchard Cabernet Sauvignon',varietal:'Cabernet Sauvignon',region:'Carneros, Napa, California',color:'Red',body:'Full',acidity:3,tannin:4,sweetness:1,oak:4,priceBottle:81,byGlass:true,inventory:9,priority:7,featured:true,notes:'Balanced Cabernet with enough grip for steak while staying flexible for savory dishes.',pairingTags:['beef','steak','classic','savory']},{id:'w12',name:'Stolpman Estate Syrah',varietal:'Syrah',region:'Ballard Canyon, Santa Barbara, California',color:'Red',body:'Full',acidity:3,tannin:4,sweetness:1,oak:3,priceBottle:71,byGlass:true,inventory:5,priority:5,featured:false,notes:'Peppery dark-fruited Syrah that can handle curry spice, char, and richer proteins.',pairingTags:['spice','char','rich','beef']}]});
+const KEY='cellar-service-v2', UNDO_KEY='sommelier-undo', DEFAULT_BRAND='Sommelier'; let storageProblem='', memoryUndo=null; let state=load(); migrateMenuState(state); installDishesAlias(state); const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+// ---------- Stored data: validate on the way in so old, edited or restored data can't break the UI or inject markup ----------
+function str(v,fallback=''){ return (typeof v==='string'||typeof v==='number') ? String(v) : fallback; }
+function numOr(v,fallback){ if(v===null||v===undefined||v==='') return fallback; const n=Number(v); return Number.isFinite(n)?n:fallback; }
+function safeId(v,prefix){ const id=str(v); return /^[A-Za-z0-9_-]{1,80}$/.test(id) && id!=='__add__' ? id : `${prefix}${Date.now().toString(36)}${Math.random().toString(36).slice(2,8)}`; }
+function strList(v){ return (Array.isArray(v)?v:str(v).split(/[|,]/)).map(t=>str(t).trim()).filter(Boolean); }
+function canonColor(v){ const t=str(v).trim().toLowerCase(); if(!t) return ''; if(/sparkling|champagne/.test(t)) return 'Sparkling'; if(/ros[ée]|rosato|rosado/.test(t)) return 'Rosé'; if(/orange|skin/.test(t)) return 'Orange'; if(/dessert|sweet|fortified/.test(t)) return 'Dessert'; if(/white|blanc|bianco|blanco/.test(t)) return 'White'; if(/red|rouge|rosso|tinto/.test(t)) return 'Red'; return ''; }
+function canonBody(v){ const t=str(v).toLowerCase(); if(/full|heavy/.test(t)) return 'Full'; if(/medium/.test(t)) return 'Medium'; if(/light/.test(t)) return 'Light'; return ''; }
+function sanitizeWine(w){
+  const tags=strList(w.pairingTags||w.tags);
+  const out={...w, id:safeId(w.id,'w'), name:str(w.name,'Unnamed wine'), varietal:str(w.varietal,'Unknown'), region:str(w.region), color:canonColor(w.color)||'Red', body:canonBody(w.body)||'Medium',
+    acidity:numOr(w.acidity,3), tannin:numOr(w.tannin,2), sweetness:numOr(w.sweetness,1), oak:numOr(w.oak,2),
+    priceBottle:numOr(w.priceBottle,0), glassPrice:numOr(w.glassPrice||w.priceGlass,0), halfBottlePrice:numOr(w.halfBottlePrice,0), carafePrice:numOr(w.carafePrice,0),
+    byGlass:w.byGlass===true||String(w.byGlass).toLowerCase()==='true', inventory:numOr(w.inventory,null), priority:numOr(w.priority,0), featured:w.featured===true||String(w.featured).toLowerCase()==='true',
+    notes:str(w.notes), vintage:str(w.vintage), section:str(w.section), pairingTags:tags, tags};
+  delete out.priceGlass; return out;
+}
+function sanitizeDish(d){
+  const out={...d, id:safeId(d.id,'d'), name:str(d.name,'Unnamed dish'), protein:str(d.protein,'vegetarian').toLowerCase()||'vegetarian', style:str(d.style,'classic').toLowerCase()||'classic', tags:strList(d.tags), section:str(d.section)};
+  out.price=numOr(d.price,null); return out;
+}
+function isObj(v){ return !!v && typeof v==="object" && !Array.isArray(v); }
+function sanitizeState(raw){
+  const base=seed(), r={...raw};
+  migrateMenuState(r);
+  const b=isObj(r.branding)?r.branding:{}, c=isObj(r.campaign)?r.campaign:{}, st=isObj(r.settings)?r.settings:{};
+  let name=str(b.name).trim(); if(!name||name==='TableSomm') name=DEFAULT_BRAND;
+  const logo=str(b.logo);
+  r.role=r.role==='server'?'server':'manager';
+  r.currentMenu=r.currentMenu==='lunch'?'lunch':'dinner';
+  r.branding={name, subtitle:str(b.subtitle)||base.branding.subtitle, logo:/^data:image\//i.test(logo)?logo:''};
+  r.campaign={name:str(c.name), boost:numOr(c.boost,3)};
+  r.settings={sbUrl:str(st.sbUrl), sbKey:str(st.sbKey), locationId:str(st.locationId)};
+  r.wines=Array.isArray(r.wines)?r.wines.filter(isObj).map(sanitizeWine):base.wines.map(sanitizeWine);
+  r.lunchDishes=r.lunchDishes.filter(isObj).map(sanitizeDish);
+  r.dinnerDishes=r.dinnerDishes.filter(isObj).map(sanitizeDish);
+  r.events=(Array.isArray(r.events)?r.events:[]).filter(isObj).map(e=>({type:str(e.type),time:numOr(e.time,0),dish:str(e.dish),wine:str(e.wine),score:numOr(e.score,0),campaign:str(e.campaign)}));
+  delete r.dishes;
+  return r;
+}
+function load(){
+  let stored=null;
+  try{ stored=localStorage.getItem(KEY); }catch(_){ storageProblem='This browser is blocking storage, so changes will be lost when the page closes.'; }
+  if(stored){
+    try{ const parsed=JSON.parse(stored); if(!parsed||typeof parsed!=='object') throw new Error('bad'); return sanitizeState(parsed); }
+    catch(_){
+      // Keep the unreadable copy instead of silently overwriting it with sample data.
+      try{ localStorage.setItem(`${KEY}-unreadable`,stored); }catch(__){}
+      setTimeout(()=>alert('Your saved data could not be read, so sample data is showing. A copy of the unreadable data was kept in this browser.'),0);
+    }
+  }
+  return sanitizeState(seed());
+}
+function save(){
+  const write=()=>localStorage.setItem(KEY,JSON.stringify(state));
+  try{ write(); showSaveWarning(''); return true; }
+  catch(_){
+    // Free space by dropping the stored undo copy (it stays available until the page closes).
+    try{ localStorage.removeItem(UNDO_KEY); write(); showSaveWarning(''); return true; }
+    catch(__){ showSaveWarning(storageProblem||'Could not save: browser storage is full or blocked. Your latest changes will be lost if you close this page. Download a backup now.'); return false; }
+  }
+}
+function showSaveWarning(msg){ const box=document.getElementById('saveWarning'); if(!box) return; document.getElementById('saveWarningText').textContent=msg; box.classList.toggle('hidden',!msg); }
 // Lunch/Dinner menu support: keep state.lunchDishes and state.dinnerDishes as the authoritative
 // stores. state.dishes is preserved as a live alias of the active menu's array so all existing
 // reads/writes/in-place mutations continue to work without refactoring.
@@ -126,11 +204,17 @@ function setActiveMenu(m){
   const sel=document.getElementById('dishSelect'); if(sel) sel.value='';
   save(); render();
 }
-function esc(v){return String(v??'').replace(/[&<>\"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 function setTheme(next){document.documentElement.dataset.theme=next;$('#themeLabel').textContent=next==='dark'?'Dark':'Light'} setTheme(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-$('#themeBtn').onclick=$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');
+$('#themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+function setMenuOpen(open){ $('#sidebar').classList.toggle('open',open); $('#menuBtn').setAttribute('aria-expanded',String(open)); }
+$('#menuBtn').onclick=()=>{ setMenuOpen(true); $('#closeMenuBtn').focus(); };
+$('#closeMenuBtn').onclick=()=>{ setMenuOpen(false); $('#menuBtn').focus(); };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#sidebar').classList.contains('open')){ setMenuOpen(false); $('#menuBtn').focus(); } });
+document.addEventListener('click',e=>{ if($('#sidebar').classList.contains('open') && !e.target.closest('#sidebar,#menuBtn')) setMenuOpen(false); });
+$('#backToManager').onclick=()=>{ state.role='manager'; render(); showView('overview'); };
 $$('[data-view-btn]').forEach(b=>b.onclick=()=>showView(b.dataset.viewBtn));
-function showView(v){['overview','service','manager','analytics','settings'].forEach(x=>$('#view-'+x).classList.toggle('hidden',x!==v));$$('[data-view-btn]').forEach(b=>b.classList.toggle('active',b.dataset.viewBtn===v));$('#sidebar').classList.remove('open')}
+function showView(v){['overview','service','manager','analytics','settings'].forEach(x=>$('#view-'+x).classList.toggle('hidden',x!==v));$$('[data-view-btn]').forEach(b=>{b.classList.toggle('active',b.dataset.viewBtn===v);if(b.dataset.viewBtn===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});setMenuOpen(false)}
 // Read selected preference chips (multi-select) and occasion chip (single-select)
 function getGuestPrefs(){
   const prefs={};
@@ -192,6 +276,7 @@ function parseGuestNotes(text){
   if(occasion==='casual-family'){ cues.casual=true; cues.value=true; }
   return cues;
 }
+function inStock(w){ return w.inventory==null || w.inventory>0; }
 function score(w,d,o,cues){let s=0,h=[];d.tags.forEach(t=>{if(w.pairingTags.includes(t)){s+=18;h.push(t)}});if(d.protein==='beef'&&w.tannin>=4)s+=14;if(d.protein==='seafood'&&w.color!=='Red')s+=12;if(d.protein==='duck'&&w.color==='Red')s+=10;if(d.tags.includes('cream')&&w.acidity>=3)s+=8;if(o.guestStyle==='light'&&w.body==='Light')s+=8;if(o.guestStyle==='bold'&&w.body==='Full')s+=8;if(o.guestStyle==='fruit'&&/fruit|citrus/i.test(w.notes))s+=8;if(o.budget==='glass'&&w.byGlass)s+=10;if(o.budget==='under50'&&w.priceBottle<50)s+=8;if(o.budget==='premium'&&w.priceBottle>=70)s+=8;s+=w.priority*1.5;if(w.featured)s+=6;if(o.focus==='priority')s+=state.campaign.boost + w.priority*1.5;if(o.focus==='safe'&&h.length>=2)s+=10;
   // Guest-notes-aware adjustments
   if(cues){
@@ -283,7 +368,7 @@ function score(w,d,o,cues){let s=0,h=[];d.tags.forEach(t=>{if(w.pairingTags.incl
       if(!cues.budget && !cues.casual && (w.priceBottle||0)>0) s+=2;
     }
   }
-  if(w.inventory<=0)s=-999;return{score:s,hits:h,campaign:w.featured&&state.campaign.name?state.campaign.name:''}}
+  if(!inStock(w))s=-999;return{score:s,hits:h,campaign:w.featured&&state.campaign.name?state.campaign.name:''}}
 function summary(w,d,h,cues){
   // Build a concise 1-2 sentence pairing note. Lead with structural fit, then a guest-aware lens.
   const sentences=[];
@@ -351,9 +436,10 @@ function recs(){ const selected=$('#dishSelect')?.value||''; const d=state.dishe
 function _coercePriceNum(v){
   if(v==null||v==='') return null;
   if(typeof v==='number') return Number.isFinite(v)&&v>0?v:null;
-  const s=String(v).replace(/[^0-9.\-]/g,'');
-  if(!s) return null;
-  const n=Number(s);
+  // Exactly one number, or it is treated as unknown ("12/48" and "MP" must not become a price).
+  const found=String(v).replace(/(\d),(?=\d{3}\b)/g,'$1').match(/-?\d*\.?\d+/g);
+  if(!found||found.length!==1) return null;
+  const n=Number(found[0]);
   return Number.isFinite(n)&&n>0?n:null;
 }
 function _coerceCents(v){
@@ -467,25 +553,25 @@ function detectInventoryGap(d,arr,cues){
   // Beef / steak gap: missing premium Left Bank Bordeaux / structured Cab when steak is the dish.
   const isSteak=d.protein==='beef' || dTags.some(t=>/steak|filet|ribeye|tenderloin|wagyu/.test(t));
   const hasLeftBank=(state.wines||[]).some(w=>/bordeaux|left bank|pauillac|st[- ]?est[èe]phe|st[- ]?julien|margaux|lynch|pichon/i.test((w.region||'')+' '+(w.name||'')));
-  const hasPremiumCab=(state.wines||[]).some(w=>/cabernet/i.test(w.varietal)&&w.priceBottle>=110&&w.inventory>0);
+  const hasPremiumCab=(state.wines||[]).some(w=>/cabernet/i.test(w.varietal)&&w.priceBottle>=110&&inStock(w));
   if(isSteak && !hasLeftBank && !cues?.noRed){
     return {title:'Inventory Gap Detected',note:`Add a Left Bank Bordeaux option to strengthen premium ${dTags.includes('steak')||/steak|filet|ribeye/.test(d.name.toLowerCase())?'steak':'beef'} pairings and support higher bottle sales.`,pills:['Suggested Purchase','High Menu Fit']};
   }
   // Seafood gap: missing a quality Champagne / sparkling for raw bar.
   const isRawBar=dTags.some(t=>/oyster|raw|crudo|tartare|sashimi|shellfish/.test(t));
-  const hasChampagne=(state.wines||[]).some(w=>/champagne/i.test((w.region||'')+' '+(w.varietal||''))&&w.inventory>0);
+  const hasChampagne=(state.wines||[]).some(w=>/champagne/i.test((w.region||'')+' '+(w.varietal||''))&&inStock(w));
   if(isRawBar && !hasChampagne){
     return {title:'Inventory Gap Detected',note:`Add a grower Champagne to elevate raw-bar and shellfish service and unlock higher-margin bottle pours.`,pills:['Suggested Purchase','High Menu Fit']};
   }
   // Spice gap: no Riesling on the list but spicy dish.
   const isSpice=cues?.spice || dTags.some(t=>/spice|spicy|curry|chili|harissa/.test(t));
-  const hasRiesling=(state.wines||[]).some(w=>/riesling/i.test(w.varietal)&&w.inventory>0);
+  const hasRiesling=(state.wines||[]).some(w=>/riesling/i.test(w.varietal)&&inStock(w));
   if(isSpice && !hasRiesling){
     return {title:'Inventory Gap Detected',note:`Add an off-dry German Riesling to handle spice-driven dishes and round out the white program.`,pills:['Suggested Purchase','High Menu Fit']};
   }
   // Duck / mushroom / truffle gap: no Pinot Noir.
   const wantsPinot=dTags.some(t=>/duck|mushroom|truffle|salmon|earthy/.test(t));
-  const hasPinot=(state.wines||[]).some(w=>/pinot noir/i.test(w.varietal)&&w.inventory>0);
+  const hasPinot=(state.wines||[]).some(w=>/pinot noir/i.test(w.varietal)&&inStock(w));
   if(wantsPinot && !hasPinot && !cues?.noRed){
     return {title:'Inventory Gap Detected',note:`Add a Willamette or Burgundy Pinot Noir to bridge duck, salmon, and mushroom dishes for higher pairing conversion.`,pills:['Suggested Purchase','High Menu Fit']};
   }
@@ -556,7 +642,7 @@ function updateServiceRecommendations(){
   const periodLbl=cues?.mealPeriod==='lunch'?'Lunch Service':'Dinner Service';
   recsEl.innerHTML = `<div class="reco-module"><div class="reco-header"><div class="reco-dots"><span></span><span></span><span></span></div><div class="reco-live-pill">${esc(periodLbl)}</div></div><div class="reco-meal"><div class="reco-meal-label">Meal Selection · ${esc(periodLbl)}</div><div class="reco-meal-name">${esc(dishName)}</div></div>${cards||'<div class="reco-empty">No in-stock pairings found for this dish with current filters.</div>'}${gapCard}</div>`;
 }
-function renderOverview(){ const activeWines=state.wines.filter(w=>w.inventory>0).length; const events=state.events.length; $('#kpiWines').textContent=activeWines; $('#kpiPriority').textContent=state.wines.filter(w=>w.featured||w.priority>0).length; $('#kpiEvents').textContent=events; const a=document.getElementById('kpiWinesHero'); if(a) a.textContent=activeWines; const b=document.getElementById('kpiEventsHero'); if(b) b.textContent=events; const c=document.getElementById('kpiDishesHero'); if(c) c.textContent=state.dishes.length; $('#campaignName').value=state.campaign.name; $('#campaignBoost').value=String(state.campaign.boost); $('#campaignStatus').textContent=state.campaign.name?`${state.campaign.name} active`:'No active campaign.'; $('#roleBadge').textContent=state.role[0].toUpperCase()+state.role.slice(1); }
+function renderOverview(){ const activeWines=state.wines.filter(inStock).length; const events=state.events.length; $('#kpiWines').textContent=activeWines; $('#kpiPriority').textContent=state.wines.filter(w=>w.featured||w.priority>0).length; $('#kpiEvents').textContent=events; const a=document.getElementById('kpiWinesHero'); if(a) a.textContent=activeWines; const b=document.getElementById('kpiEventsHero'); if(b) b.textContent=events; const c=document.getElementById('kpiDishesHero'); if(c) c.textContent=state.dishes.length; $('#campaignName').value=state.campaign.name; $('#campaignBoost').value=String(state.campaign.boost); $('#campaignStatus').textContent=state.campaign.name?`${state.campaign.name} active`:'No active campaign.'; $('#roleBadge').textContent=state.role[0].toUpperCase()+state.role.slice(1); }
 function renderService(){
   // The active menu is owned by state.currentMenu and driven explicitly by the
   // Lunch/Dinner chips on both Manager and Service pages. Do NOT snap the user's
@@ -681,25 +767,25 @@ function wireMgrMenuChips(){
     });
   });
 }
-function renderManager(){ renderWineSelect(); renderDishSelect(); renderMgrMenuChips(); wireMgrMenuChips(); const q=$('#searchWine').value.toLowerCase().trim(),f=$('#filterWine').value; const data=[...state.wines].sort((a,b)=>(b.priority+(b.featured?2:0))-(a.priority+(a.featured?2:0))).filter(w=>{const hay=`${w.name} ${w.varietal} ${w.region} ${w.pairingTags.join(' ')}`.toLowerCase(); if(q&&!hay.includes(q)) return false; if(f==='featured'&&!w.featured) return false; if(f==='glass'&&!w.byGlass) return false; return true}); $('#wineList').innerHTML=data.map(w=>`<div class="item"><div class="row"><div><strong>${esc(w.name)}</strong><div class="tiny muted">${esc(w.varietal)} · ${esc(w.region)} · $${w.priceBottle}</div></div><div class="inline">${w.featured?'<span class="pill priority">Featured</span>':''}<span class="pill">Priority ${w.priority}</span></div></div><div class="tiny">${esc(w.notes)}</div><div class="tiny muted">Tags: ${esc(w.pairingTags.join(', '))} · Inventory: ${w.inventory}</div><div class="inline"><button class="btn btn-secondary" onclick="editWine('${w.id}')">Edit</button><button class="btn btn-secondary" onclick="toggleFeature('${w.id}')">${w.featured?'Unfeature':'Feature'}</button><button class="btn btn-ghost" onclick="bump('${w.id}',1)">Priority +1</button><button class="btn btn-ghost" onclick="bump('${w.id}',-1)">Priority -1</button></div></div>`).join('') || '<div class="tiny muted">No wines found.</div>' }
+function renderManager(){ renderWineSelect(); renderDishSelect(); renderMgrMenuChips(); wireMgrMenuChips(); const q=$('#searchWine').value.toLowerCase().trim(),f=$('#filterWine').value; const data=[...state.wines].sort((a,b)=>(b.priority+(b.featured?2:0))-(a.priority+(a.featured?2:0))).filter(w=>{const hay=`${w.name} ${w.varietal} ${w.region} ${w.pairingTags.join(' ')}`.toLowerCase(); if(q&&!hay.includes(q)) return false; if(f==='featured'&&!w.featured) return false; if(f==='glass'&&!w.byGlass) return false; return true}); $('#wineList').innerHTML=data.map(w=>`<div class="item"><div class="row"><div><strong>${esc(w.name)}</strong><div class="tiny muted">${esc(w.varietal)} · ${esc(w.region)} · ${w.priceBottle?'$'+w.priceBottle:'No price'}</div></div><div class="inline">${w.featured?'<span class="pill priority">Featured</span>':''}<span class="pill">Priority ${w.priority}</span></div></div><div class="tiny">${esc(w.notes)}</div><div class="tiny muted">Tags: ${esc(w.pairingTags.join(', '))} · Inventory: ${w.inventory??'not tracked'}</div><div class="inline"><button class="btn btn-secondary" onclick="editWine('${w.id}')">Edit</button><button class="btn btn-secondary" onclick="toggleFeature('${w.id}')">${w.featured?'Unfeature':'Feature'}</button><button class="btn btn-ghost" onclick="bump('${w.id}',1)">Priority +1</button><button class="btn btn-ghost" onclick="bump('${w.id}',-1)">Priority -1</button></div></div>`).join('') || '<div class="tiny muted">No wines found.</div>' }
 function renderAnalytics(){ const sold=state.events.filter(e=>e.type==='sale'); const paired=state.events.filter(e=>e.type==='pair'); const countTop=arr=>Object.entries(arr.reduce((m,e)=>(m[e.wine]=(m[e.wine]||0)+1,m),{})).sort((a,b)=>b[1]-a[1])[0]?.[0]||'—'; $('#topReco').textContent=countTop(paired); $('#topSold').textContent=countTop(sold); const influenced=paired.length?Math.round((paired.filter(e=>e.campaign).length/paired.length)*100):0; $('#campaignHit').textContent=influenced+'%'; $('#eventRows').innerHTML=state.events.slice().reverse().slice(0,10).map(e=>`<tr><td>${new Date(e.time).toLocaleString()}</td><td>${esc(e.dish||'—')}</td><td>${esc(e.wine||'—')}</td><td>${esc(e.score??'—')}</td><td>${esc(e.campaign||'—')}</td></tr>`).join('') || '<tr><td colspan="5" class="tiny muted">No events yet.</td></tr>' }
-function renderBranding(){ const _brandName=state.branding.name||'TableSomm'; const _brandSub=state.branding.subtitle||'Manager + server workspace'; $('#brandRestaurantName').textContent=_brandName; $('#brandTagline').textContent=_brandSub; $('#mobileBrandName').textContent=_brandName; const _mSub=$('#mobileBrandSubtitle'); if(_mSub) _mSub.textContent=_brandSub; const _heroPill=$('#heroBrandPill'); if(_heroPill) _heroPill.textContent=_brandName; document.title=`${_brandName} | TableSomm`; const logo=state.branding.logo||''; const deskLogo=document.querySelector('.logo svg'); const mLogo=$('#mobileBrandLogo'); if(logo){ if(deskLogo) deskLogo.style.display='none'; let img=document.getElementById('brandDeskLogo'); if(!img){ img=document.createElement('img'); img.id='brandDeskLogo'; img.alt='Restaurant logo'; img.style.cssText='width:46px;height:46px;border-radius:12px;object-fit:contain;background:#fff;padding:.2rem;border:1px solid var(--bd)'; document.querySelector('.logo').insertBefore(img, document.querySelector('.logo').firstChild); } img.src=logo; img.style.display='block'; mLogo.src=logo; mLogo.style.display='block'; const heroLogo=document.querySelector('.hero-logo img'); if(heroLogo){ heroLogo.src=logo; heroLogo.style.visibility='visible'; } } else { const img=document.getElementById('brandDeskLogo'); if(img) img.style.display='none'; if(deskLogo) deskLogo.style.display='block'; mLogo.style.display='none'; const heroLogo=document.querySelector('.hero-logo img'); if(heroLogo){ heroLogo.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'; heroLogo.style.visibility='hidden'; } } $('#restaurantName').value=state.branding.name||''; $('#restaurantSubtitle').value=state.branding.subtitle||''; }
+function renderBranding(){ const _brandName=state.branding.name||DEFAULT_BRAND; const _brandSub=state.branding.subtitle||'Manager + server workspace'; $('#brandRestaurantName').textContent=_brandName; $('#brandTagline').textContent=_brandSub; $('#mobileBrandName').textContent=_brandName; const _mSub=$('#mobileBrandSubtitle'); if(_mSub) _mSub.textContent=_brandSub; const _heroPill=$('#heroBrandPill'); if(_heroPill) _heroPill.textContent=_brandName; document.title=_brandName===DEFAULT_BRAND?'Sommelier | Restaurant menu and wine pairing':`${_brandName} | Sommelier`; const _product=document.getElementById('heroProductPill'); if(_product) _product.classList.toggle('hidden',_brandName===DEFAULT_BRAND); const _icon=document.getElementById('favicon'); if(!_icon.dataset.default) _icon.dataset.default=_icon.getAttribute('href'); _icon.setAttribute('href',state.branding.logo||_icon.dataset.default); const logo=state.branding.logo||''; const deskLogo=document.querySelector('.logo svg'); const mLogo=$('#mobileBrandLogo'); if(logo){ if(deskLogo) deskLogo.style.display='none'; let img=document.getElementById('brandDeskLogo'); if(!img){ img=document.createElement('img'); img.id='brandDeskLogo'; img.alt='Restaurant logo'; img.style.cssText='width:46px;height:46px;border-radius:12px;object-fit:contain;background:#fff;padding:.2rem;border:1px solid var(--bd)'; document.querySelector('.logo').insertBefore(img, document.querySelector('.logo').firstChild); } img.src=logo; img.style.display='block'; mLogo.src=logo; mLogo.style.display='block'; const heroLogo=document.querySelector('.hero-logo img'); if(heroLogo){ heroLogo.src=logo; heroLogo.style.visibility='visible'; } } else { const img=document.getElementById('brandDeskLogo'); if(img) img.style.display='none'; if(deskLogo) deskLogo.style.display='block'; mLogo.style.display='none'; const heroLogo=document.querySelector('.hero-logo img'); if(heroLogo){ heroLogo.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'; heroLogo.style.visibility='hidden'; } } $('#restaurantName').value=state.branding.name||''; $('#restaurantSubtitle').value=state.branding.subtitle||''; }
 function renderSettings(){ $('#sbUrl').value=state.settings.sbUrl; $('#sbKey').value=state.settings.sbKey; $('#locationId').value=state.settings.locationId; $('#settingsStatus').textContent=state.settings.sbUrl?'Configured locally.':'Not configured.'; $('#syncBadge').textContent=state.settings.sbUrl?'Cloud-ready config saved':'Local demo storage' }
-function renderRole(){ const manager=state.role==='manager'; $('#roleBadge').textContent=manager?'Manager':'Server'; $$('[data-view-btn="manager"],[data-view-btn="analytics"],[data-view-btn="settings"]').forEach(b=>b.style.display=manager?'block':'none'); if(!manager && !$('#view-service').classList.contains('hidden')){} else if(!manager){showView('service')} }
-function render(){ renderBranding(); renderOverview(); renderService(); renderManager(); renderAnalytics(); renderSettings(); renderRole(); save() }
-function fillWineForm(w){ $('#wineId').value=w.id||''; $('#wineSelect').value=w.id||'__add__'; $('#wineName').value=w.name||''; $('#wineVarietal').value=w.varietal||''; $('#wineRegion').value=w.region||''; $('#wineColor').value=w.color||'Red'; $('#wineBody').value=w.body||'Medium'; $('#wineAcidity').value=w.acidity??3; $('#wineTannin').value=w.tannin??2; $('#wineSweetness').value=w.sweetness??1; $('#wineOak').value=w.oak??2; $('#winePriceBottle').value=w.priceBottle??54; $('#winePriceGlass').value=w.priceGlass??16; $('#wineInventory').value=w.inventory??12; $('#wineByGlass').value=String(!!w.byGlass); $('#winePriority').value=String(w.priority??0); $('#wineFeatured').value=String(!!w.featured); $('#wineTags').value=(w.pairingTags||[]).join(', '); $('#wineNotes').value=w.notes||''; } window.editWine=id=>{const w=state.wines.find(x=>x.id===id); if(!w)return; showView('manager'); fillWineForm(w); }
+function renderRole(){ const manager=state.role==='manager'; $('#roleBadge').textContent=manager?'Manager':'Server'; $$('[data-view-btn="manager"],[data-view-btn="analytics"],[data-view-btn="settings"]').forEach(b=>b.style.display=manager?'block':'none'); $('#backToManager').classList.toggle('hidden',manager); if(!manager && !$('#view-service').classList.contains('hidden')){} else if(!manager){showView('service')} }
+function render(){ renderBranding(); renderOverview(); renderService(); renderManager(); renderAnalytics(); renderSettings(); renderRole(); renderUndo(); save() }
+function fillWineForm(w){ $('#wineId').value=w.id||''; $('#wineSelect').value=w.id||'__add__'; $('#wineName').value=w.name||''; $('#wineVarietal').value=w.varietal||''; $('#wineRegion').value=w.region||''; $('#wineColor').value=w.color||'Red'; $('#wineBody').value=w.body||'Medium'; $('#wineAcidity').value=w.acidity??3; $('#wineTannin').value=w.tannin??2; $('#wineSweetness').value=w.sweetness??1; $('#wineOak').value=w.oak??2; $('#winePriceBottle').value=w.priceBottle||''; $('#winePriceGlass').value=w.glassPrice||''; $('#wineInventory').value=w.inventory??''; $('#wineByGlass').value=String(!!w.byGlass); $('#winePriority').value=String(w.priority??0); $('#wineFeatured').value=String(!!w.featured); $('#wineTags').value=(w.pairingTags||[]).join(', '); $('#wineNotes').value=w.notes||''; } window.editWine=id=>{const w=state.wines.find(x=>x.id===id); if(!w)return; showView('manager'); fillWineForm(w); }
 window.toggleFeature=id=>{const w=state.wines.find(x=>x.id===id); if(w){w.featured=!w.featured; render()}}; window.bump=(id,d)=>{const w=state.wines.find(x=>x.id===id); if(w){w.priority=Math.max(0,Math.min(10,w.priority+d)); render()}};
 $('#pairBtn').onclick=()=>{ const top=recs()[0]; if(top){ state.events.push({type:'pair',time:Date.now(),dish:top.dish,wine:top.name,score:Math.round(top.score),campaign:top.campaign}); renderService(); renderOverview(); renderAnalytics(); save(); }};
 $('#guestWineSample').onclick=()=>{ $('#guestWineName').value='Guest Barolo'; $('#guestWineVarietal').value='Nebbiolo'; $('#guestWineRegion').value='Piedmont'; $('#guestWineColor').value='Red'; $('#guestWineBody').value='Full'; $('#guestWineAcidity').value='4'; $('#guestWineTannin').value='5'; $('#guestWineSweetness').value='1'; $('#guestWineTags').value='beef, duck, earthy, mushroom, cherry'; $('#guestWineNotes').value='Rose, cherry, tar, firm tannin, and bright acidity.'; };
 $('#guestWinePairBtn').onclick=()=>{ const wine={name:$('#guestWineName').value.trim()||'Guest bottle',varietal:$('#guestWineVarietal').value.trim()||'Unknown varietal',region:$('#guestWineRegion').value.trim(),color:$('#guestWineColor').value,body:$('#guestWineBody').value,acidity:Number($('#guestWineAcidity').value||3),tannin:Number($('#guestWineTannin').value||2),sweetness:Number($('#guestWineSweetness').value||1),tags:$('#guestWineTags').value.split(',').map(s=>s.trim()).filter(Boolean),notes:$('#guestWineNotes').value.trim()}; const ranked=state.dishes.map(d=>{const r=scoreDishForGuestWine(wine,d); return {...d,...r};}).sort((a,b)=>b.score-a.score).slice(0,3); $('#guestBottleResults').innerHTML=`<div class="item"><strong>${esc(wine.name)}</strong><div class="tiny muted">${esc(guestBottleSummary(wine))}</div><div class="hero-note" style="margin-top:var(--s4)"><strong>Server summary:</strong> “${esc(guestBottleSummary(wine))}”</div></div>` + ranked.map(d=>`<div class="item"><div class="row"><div><strong>${esc(d.name)}</strong><div class="tiny muted">${esc(d.protein)} · ${esc(d.style)}</div></div><span class="pill priority">${Math.max(70,Math.min(97,Math.round(d.score)))}%</span></div><div class="tiny">Why it works: ${d.hits.length?`The wine aligns with ${esc(d.hits.join(', '))} notes in the dish.`:'The structure and weight of the wine fit this dish well.'}</div></div>`).join(''); state.events.push({type:'guest-bottle',time:Date.now(),dish:ranked[0]?.name||'—',wine:wine.name,score:Math.round(ranked[0]?.score||0),campaign:'guest bottle'}); renderOverview(); renderAnalytics(); save(); };
 $('#simulateSale').onclick=()=>{ const top=recs()[0]; if(top){ const w=state.wines.find(x=>x.id===top.id); if(w&&w.inventory>0) w.inventory--; state.events.push({type:'sale',time:Date.now(),dish:top.dish,wine:top.name,score:Math.round(top.score),campaign:top.campaign}); render(); }};
 $('#saveCampaign').onclick=()=>{ state.campaign={name:$('#campaignName').value.trim(),boost:Number($('#campaignBoost').value)}; render() };
-$('#wineSelect').onchange=e=>{ if(e.target.value==='__add__'){ clearWine(); return; } const w=state.wines.find(x=>x.id===e.target.value); if(w) fillWineForm(w); }; $('#wineForm').onsubmit=e=>{e.preventDefault(); const wine={id:$('#wineId').value||`w${Date.now()}`,name:$('#wineName').value.trim(),varietal:$('#wineVarietal').value.trim(),region:$('#wineRegion').value.trim(),color:$('#wineColor').value,body:$('#wineBody').value,acidity:Number($('#wineAcidity').value),tannin:Number($('#wineTannin').value),sweetness:Number($('#wineSweetness').value),oak:Number($('#wineOak').value),priceBottle:Number($('#winePriceBottle').value),priceGlass:Number($('#winePriceGlass').value||0),inventory:Number($('#wineInventory').value),byGlass:$('#wineByGlass').value==='true',priority:Number($('#winePriority').value),featured:$('#wineFeatured').value==='true',notes:$('#wineNotes').value.trim()||'Balanced selection.',pairingTags:$('#wineTags').value.split(',').map(s=>s.trim()).filter(Boolean)}; const i=state.wines.findIndex(x=>x.id===wine.id); if(i>=0) state.wines[i]=wine; else state.wines.unshift(wine); clearWine(); render() };
-function clearWine(){ $('#wineForm').reset(); $('#wineId').value=''; if($('#wineSelect')) $('#wineSelect').value='__add__'; $('#wineAcidity').value=3; $('#wineTannin').value=2; $('#wineSweetness').value=1; $('#wineOak').value=2; $('#winePriceBottle').value=54; $('#winePriceGlass').value=16; $('#wineInventory').value=12; $('#winePriority').value='0'; $('#wineByGlass').value='true'; $('#wineFeatured').value='false'; }
+$('#wineSelect').onchange=e=>{ if(e.target.value==='__add__'){ clearWine(); return; } const w=state.wines.find(x=>x.id===e.target.value); if(w) fillWineForm(w); }; $('#wineForm').onsubmit=e=>{e.preventDefault(); const wine={id:$('#wineId').value||`w${Date.now()}`,name:$('#wineName').value.trim(),varietal:$('#wineVarietal').value.trim(),region:$('#wineRegion').value.trim(),color:$('#wineColor').value,body:$('#wineBody').value,acidity:Number($('#wineAcidity').value),tannin:Number($('#wineTannin').value),sweetness:Number($('#wineSweetness').value),oak:Number($('#wineOak').value),priceBottle:Number($('#winePriceBottle').value),glassPrice:Number($('#winePriceGlass').value||0),inventory:$('#wineInventory').value===''?null:Number($('#wineInventory').value),byGlass:$('#wineByGlass').value==='true',priority:Number($('#winePriority').value),featured:$('#wineFeatured').value==='true',notes:$('#wineNotes').value.trim(),pairingTags:$('#wineTags').value.split(',').map(s=>s.trim()).filter(Boolean)}; const i=state.wines.findIndex(x=>x.id===wine.id); if(i>=0) state.wines[i]={...state.wines[i],...wine,tags:wine.pairingTags}; else state.wines.unshift(wine); clearWine(); render() };
+function clearWine(){ $('#wineForm').reset(); $('#wineId').value=''; if($('#wineSelect')) $('#wineSelect').value='__add__'; $('#wineAcidity').value=3; $('#wineTannin').value=2; $('#wineSweetness').value=1; $('#wineOak').value=2; $('#winePriceBottle').value=''; $('#winePriceGlass').value=''; $('#wineInventory').value=''; $('#winePriority').value='0'; $('#wineByGlass').value='true'; $('#wineFeatured').value='false'; }
 $('#clearWine').onclick=clearWine; $('#searchWine').oninput=renderManager; $('#filterWine').onchange=renderManager;
 function normalize(r){
   r = r || {};
-  const name = String(r.name || 'Unnamed wine');
+  const name = str(r.name).trim() || 'Unnamed wine';
   const nameLower = name.toLowerCase();
   const sectionRaw = String(r.section || r.category || '').toLowerCase();
   const combined = `${nameLower} ${sectionRaw}`;
@@ -751,7 +837,7 @@ function normalize(r){
   if(!varietal) varietal = 'Unknown';
   const vLow = varietal.toLowerCase();
 
-  let color = r.color && String(r.color).trim();
+  let color = canonColor(r.color);
   if(!color){
     if(/sparkling|champagne|cava|prosecco|franciacorta|crémant|cremant|brut/.test(combined)) color = 'Sparkling';
     else if(/ros[ée]|rosato|rosado/.test(combined)) color = 'Rosé';
@@ -770,7 +856,7 @@ function normalize(r){
     return redVal;
   }
 
-  let body = r.body && String(r.body).trim();
+  let body = canonBody(r.body);
   if(!body){
     if(/chardonnay|viognier|meursault|montrachet|sauternes/.test(vLow)) body = 'Full';
     else if(/sauvignon blanc|riesling|pinot gris|pinot grigio|grüner|gruner|albari|verdejo|vermentino|chenin|muscadet|sparkling|champagne/.test(vLow)) body = 'Light';
@@ -823,8 +909,7 @@ function normalize(r){
     byGlass = glassPrice!=null && glassPrice>0;
   }
 
-  let inventory = (r.inventory!=null && r.inventory!=='') ? num(r.inventory, 1) : 1;
-  if(!Number.isFinite(inventory)) inventory = 1;
+  const inventory = numOr(r.inventory, null); // unknown stays unknown
 
   const priority = (r.priority!=null && r.priority!=='') ? num(r.priority, 0) : 0;
   const featured = String(r.featured).toLowerCase()==='true' || r.featured===true;
@@ -832,6 +917,7 @@ function normalize(r){
   const baseTags = Array.isArray(r.pairingTags) ? r.pairingTags.slice()
     : Array.isArray(r.tags) ? r.tags.slice()
     : String(r.pairingTags||r.tags||'').split(/[|,]/).map(s=>s.trim()).filter(Boolean);
+  baseTags.forEach((t,i)=>{ baseTags[i]=str(t); });
   const tagsLower = baseTags.map(t=>String(t).toLowerCase());
   const addTag = t => { if(!tagsLower.includes(t)){ baseTags.push(t); tagsLower.push(t); } };
   if(/sparkling/i.test(color)){ addTag('sparkling'); addTag('shellfish'); addTag('fried'); addTag('citrus'); addTag('light'); }
@@ -843,12 +929,12 @@ function normalize(r){
   if(/riesling|gewürztraminer|gewurztraminer|moscato|muscat/i.test(varietal)){ addTag('spicy'); addTag('asian'); }
   if(/port|sherry|madeira|sauternes/i.test(varietal) || /dessert/i.test(color)){ addTag('dessert'); addTag('cheese'); }
 
-  const notes = r.notes || 'Imported selection.';
-  const region = r.region || '';
-  const vintage = r.vintage || r.year || '';
+  const notes = str(r.notes || r.description);
+  const region = str(r.region);
+  const vintage = str(r.vintage || r.year);
 
   return {
-    id: r.id || `w${Date.now()}${Math.random().toString(36).slice(2,5)}`,
+    id: safeId(r.id,'w'),
     name, varietal, region, color, body,
     acidity, tannin, sweetness, oak,
     priceBottle,
@@ -859,25 +945,363 @@ function normalize(r){
     inventory, priority, featured,
     notes,
     vintage,
-    section: r.section || r.category || '',
+    section: str(r.section || r.category),
     pairingTags: baseTags,
     tags: baseTags
   };
 }
-function csv(text){ const lines=text.trim().split(/\r?\n/).filter(Boolean), head=lines.shift().split(',').map(x=>x.trim()); return lines.map((ln,i)=>{const v=ln.split(',').map(x=>x.trim()), o={}; head.forEach((h,idx)=>o[h]=v[idx]||''); return normalize({...o,id:o.id||`imp${i}`})}) }
+function csv(text){
+  const rows=[]; let row=[], field='', quoted=false;
+  const src=String(text).replace(/^\uFEFF/,'');
+  for(let i=0;i<src.length;i++){
+    const ch=src[i];
+    if(quoted){ if(ch==='"'){ if(src[i+1]==='"'){ field+='"'; i++; } else quoted=false; } else field+=ch; }
+    else if(ch==='"' && !field.trim()){ quoted=true; field=''; }
+    else if(ch===','){ row.push(field.trim()); field=''; }
+    else if(ch==='\n'||ch==='\r'){ if(ch==='\r'&&src[i+1]==='\n') i++; row.push(field.trim()); field=''; rows.push(row); row=[]; }
+    else field+=ch;
+  }
+  row.push(field.trim()); rows.push(row);
+  const data=rows.filter(r=>r.some(Boolean)); if(!data.length) return [];
+  const head=data.shift();
+  return data.map(v=>{ const o={}; head.forEach((h,i)=>{ if(h) o[h]=v[i]||''; }); return o; });
+}
 function fmtElapsed(ms){ const s=Math.floor(ms/1000); const m=Math.floor(s/60); const r=s%60; return `${m}:${String(r).padStart(2,'0')}`; } function startParseProgress(progEl,textEl){ if(!progEl||!textEl) return null; const start=Date.now(); textEl.textContent='Parsing... elapsed 0:00'; progEl.classList.add('active'); const id=setInterval(()=>{ textEl.textContent=`Parsing... elapsed ${fmtElapsed(Date.now()-start)}`; },1000); return {id,start}; } function stopParseProgress(progEl,handle){ if(handle&&handle.id) clearInterval(handle.id); if(progEl) progEl.classList.remove('active'); }
-$('#fileInput').onchange=async e=>{ const inputEl=e.target; const f=inputEl.files[0]; if(!f) return; const progEl=$('#wineParseProgress'); const textEl=$('#wineParseProgressText'); let progHandle=null; try{ const name=(f.name||'').toLowerCase(); const isJson=name.endsWith('.json')||f.type==='application/json'; const isCsv=name.endsWith('.csv')||f.type==='text/csv'; const isPdf=name.endsWith('.pdf')||f.type==='application/pdf'; const isImage=(f.type||'').startsWith('image/')||/\.(png|jpe?g|webp|heic|heif|gif|bmp|tiff?)$/i.test(name); let wineParserVersion=''; if(isJson){ const t=await f.text(); const parsed=JSON.parse(t); const arr=Array.isArray(parsed)?parsed:(parsed.wines||parsed.items||parsed.wineList||[]); state.wines=arr.map(normalize); if(parsed && parsed.parserVersion) wineParserVersion=parsed.parserVersion; } else if(isCsv){ const t=await f.text(); state.wines=csv(t); } else if(isPdf||isImage){ $('#importStatus').textContent=isPdf?'Parsing wine list PDF — this can take 1–4 minutes. Please keep this page open while we extract the menu.':'Parsing wine list image — this can take 1–4 minutes. Please keep this page open while we extract the menu.'; progHandle=startParseProgress(progEl,textEl); const form=new FormData(); form.append('file',f); const res=await fetch(`${MENU_PARSER_API_BASE}/parse-wine-list`,{method:'POST',body:form}); const payload=await res.json().catch(()=>({})); if(!res.ok) throw new Error(payload.error||'Wine list parse failed'); const arr=Array.isArray(payload)?payload:(payload.wines||payload.items||payload.wineList||[]); state.wines=arr.map(normalize); if(payload && payload.parserVersion) wineParserVersion=payload.parserVersion; } else { throw new Error('Unsupported file type'); } if(wineParserVersion) console.debug(`Wine parser version: ${wineParserVersion}`); $('#importStatus').textContent=`${state.wines.length} wines imported successfully.`; inputEl.value=''; render(); }catch(err){ $('#importStatus').textContent=`Import failed: ${err?.message||'Check the file format.'}`; inputEl.value=''; } finally { stopParseProgress(progEl,progHandle); } };
-$('#templateBtn').onclick=()=>dl(JSON.stringify(state.wines.slice(0,2),null,2),'wine-template.json','application/json'); $('#exportBtn').onclick=()=>dl(JSON.stringify(state,null,2),'cellar-service-v2-export.json','application/json'); function dl(content,name,type){const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([content],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),250)}
-$('#seedBtn').onclick=()=>{state=seed(); migrateMenuState(state); installDishesAlias(state); render()}; $('#saveSettings').onclick=()=>{state.settings={sbUrl:$('#sbUrl').value.trim(),sbKey:$('#sbKey').value.trim(),locationId:$('#locationId').value.trim()}; $('#settingsStatus').textContent='Configured locally.'; render()}; $('#saveBranding').onclick=()=>{ state.branding.name=$('#restaurantName').value.trim()||'TableSomm'; state.branding.subtitle=$('#restaurantSubtitle').value.trim()||'Manager + server workspace'; $('#brandingStatus').textContent='Branding saved.'; render(); }; $('#restaurantLogo').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ state.branding.logo=r.result; $('#brandingStatus').textContent='Logo uploaded.'; render(); }; r.readAsDataURL(f); }; $('#clearLogo').onclick=()=>{ state.branding.logo=''; $('#restaurantLogo').value=''; $('#brandingStatus').textContent='Logo removed.'; render(); }; $('#managerRole').onclick=()=>{state.role='manager'; render(); showView('overview')}; $('#serverRole').onclick=()=>{state.role='server'; render(); showView('service')};
+$('#templateBtn').onclick=()=>dl(JSON.stringify(state.wines.slice(0,2),null,2),'wine-template.json','application/json'); $('#exportBtn').onclick=$('#saveWarningBackup').onclick=()=>downloadBackup(); function dl(content,name,type){const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([content],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),250)}
+$('#seedBtn').onclick=()=>{ if(!confirm('Replace your wines, menus, branding and history with the sample data? You can undo this.')) return; setUndo({kind:'all',label:'sample data reset',state:JSON.parse(JSON.stringify(state))}); replaceState(seed()); $('#backupStatus').textContent='Sample data restored.'; }; $('#saveSettings').onclick=()=>{state.settings={sbUrl:$('#sbUrl').value.trim(),sbKey:$('#sbKey').value.trim(),locationId:$('#locationId').value.trim()}; $('#settingsStatus').textContent='Configured locally.'; render()}; $('#saveBranding').onclick=()=>{ state.branding.name=$('#restaurantName').value.trim()||DEFAULT_BRAND; state.branding.subtitle=$('#restaurantSubtitle').value.trim()||'Manager + server workspace'; $('#brandingStatus').textContent='Branding saved.'; render(); }; $('#restaurantLogo').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ if(!/^image\//.test(f.type)) throw new Error('Choose an image file.'); state.branding.logo=await readLogo(f); render(); $('#brandingStatus').textContent=save()?'Logo uploaded.':'Logo is shown but could not be saved.'; }catch(err){ $('#brandingStatus').textContent=err.message||'That image could not be read.'; e.target.value=''; } };
+// Large photos are scaled down so a logo can't fill browser storage.
+async function readLogo(f){
+  const data=await new Promise((ok,bad)=>{ const r=new FileReader(); r.onload=()=>ok(r.result); r.onerror=()=>bad(new Error('That image could not be read.')); r.readAsDataURL(f); });
+  const img=await new Promise((ok,bad)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=()=>bad(new Error('That image format is not supported. Use PNG or JPEG.')); i.src=data; });
+  const scale=Math.min(1,512/Math.max(img.width,img.height||1));
+  if(scale===1 && data.length<300000) return data;
+  if(f.type==='image/svg+xml') return data;
+  const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(img.width*scale)); c.height=Math.max(1,Math.round(img.height*scale));
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height); return c.toDataURL('image/png');
+}
+$('#clearLogo').onclick=()=>{ state.branding.logo=''; $('#restaurantLogo').value=''; $('#brandingStatus').textContent='Logo removed.'; render(); }; $('#managerRole').onclick=()=>{state.role='manager'; render(); showView('overview')}; $('#serverRole').onclick=()=>{state.role='server'; render(); showView('service')};
 
-function fillDishForm(d){ $('#dishId').value=d.id||''; $('#dishSelectManage').value=d.id||'__add__'; $('#dishName').value=d.name||''; $('#dishProtein').value=d.protein||'beef'; $('#dishStyle').value=d.style||'classic'; $('#dishPrice').value=d.price??32; $('#dishTags').value=(d.tags||[]).join(', '); } window.editDish=id=>{const d=state.dishes.find(x=>x.id===id); if(!d)return; showView('manager'); fillDishForm(d)};
+function fillDishForm(d){ $('#dishId').value=d.id||''; $('#dishSelectManage').value=d.id||'__add__'; $('#dishName').value=d.name||''; $('#dishProtein').value=d.protein||'beef'; $('#dishStyle').value=d.style||'classic'; $('#dishPrice').value=d.price??''; $('#dishTags').value=(d.tags||[]).join(', '); } window.editDish=id=>{const d=state.dishes.find(x=>x.id===id); if(!d)return; showView('manager'); fillDishForm(d)};
 window.removeDish=id=>{state.dishes=state.dishes.filter(d=>d.id!==id); clearDish(); render()};
 $('#dishSelectManage').onchange=e=>{ if(e.target.value==='__add__'){ clearDish(); return; } const d=state.dishes.find(x=>x.id===e.target.value); if(d) fillDishForm(d); };
-$('#dishForm').onsubmit=e=>{e.preventDefault(); const dish={id:$('#dishId').value||`d${Date.now()}`,name:$('#dishName').value.trim(),protein:$('#dishProtein').value,style:$('#dishStyle').value,price:Number($('#dishPrice').value||0),tags:$('#dishTags').value.split(',').map(s=>s.trim()).filter(Boolean)}; const i=state.dishes.findIndex(x=>x.id===dish.id); if(i>=0) state.dishes[i]=dish; else state.dishes.unshift(dish); clearDish(); render()};
-function clearDish(){ $('#dishForm').reset(); $('#dishId').value=''; if($('#dishSelectManage')) $('#dishSelectManage').value='__add__'; $('#dishProtein').value='beef'; $('#dishStyle').value='classic'; $('#dishPrice').value=32; }
+$('#dishForm').onsubmit=e=>{e.preventDefault(); const dish={id:$('#dishId').value||`d${Date.now()}`,name:$('#dishName').value.trim(),protein:$('#dishProtein').value,style:$('#dishStyle').value,price:$('#dishPrice').value===''?null:Number($('#dishPrice').value),tags:$('#dishTags').value.split(',').map(s=>s.trim()).filter(Boolean)}; const i=state.dishes.findIndex(x=>x.id===dish.id); if(i>=0) state.dishes[i]={...state.dishes[i],...dish}; else state.dishes.unshift(dish); clearDish(); render()};
+function clearDish(){ $('#dishForm').reset(); $('#dishId').value=''; if($('#dishSelectManage')) $('#dishSelectManage').value='__add__'; $('#dishProtein').value='beef'; $('#dishStyle').value='classic'; $('#dishPrice').value=''; }
 $('#clearDish').onclick=clearDish;
-function normalizeDish(r){ const name=String(r.name||'Unnamed dish'); const rawTags=Array.isArray(r.tags)?r.tags.slice():String(r.tags||'').split(/[|,]/).map(s=>s.trim()).filter(Boolean); const lower=`${name} ${rawTags.join(' ')} ${r.section||''} ${r.category||''}`.toLowerCase(); const add=t=>{ if(!rawTags.includes(t)) rawTags.push(t); }; const shellfishWords=['oyster','clam','mussel','scallop','shrimp','prawn','crab','lobster','crawfish','crayfish','langoustine','uni','urchin','abalone']; const rawBarWords=['raw bar','crudo','ceviche','tartare','sashimi','tartar','carpaccio']; const seafoodWords=['fish','tuna','salmon','halibut','branzino','sea bass','bass','snapper','swordfish','trout','sole','cod','mackerel','anchovy','sardine','octopus','squid','calamari','cuttlefish']; if(shellfishWords.some(w=>lower.includes(w))) add('shellfish'); if(rawBarWords.some(w=>lower.includes(w))) add('raw bar'); let protein=r.protein; if(!protein){ if(shellfishWords.some(w=>lower.includes(w))||seafoodWords.some(w=>lower.includes(w))||rawBarWords.some(w=>lower.includes(w))) protein='seafood'; else if(/beef|steak|filet|ribeye|sirloin|wagyu|tenderloin/.test(lower)) protein='beef'; else if(/chicken|poultry|hen|turkey/.test(lower)) protein='poultry'; else if(/duck/.test(lower)) protein='duck'; else if(/pork|bacon|prosciutto/.test(lower)) protein='pork'; else if(/lamb/.test(lower)) protein='lamb'; else protein='vegetarian'; } let style=r.style; if(!style){ if(/spicy|chili|chile|harissa|pepper/.test(lower)) style='spicy'; else if(/cream|butter|rich|braised|confit/.test(lower)) style='rich'; else if(/citrus|fresh|light|salad|crudo|sashimi/.test(lower)) style='light'; else if(/bold|hearty|smoke|grill|char/.test(lower)) style='bold'; else style='classic'; } return {id:r.id||`d${Date.now()}${Math.random().toString(36).slice(2,6)}`,name,protein,style,tags:rawTags,section:r.section||r.category||''}; }
-const MENU_PARSER_API_BASE='https://tablesomm-menu-parser-api-docker.onrender.com';$('#menuFileInput').onchange=async e=>{ const inputEl=e.target; const f=inputEl.files[0]; if(!f) return; const progEl=$('#menuParseProgress'); const textEl=$('#menuParseProgressText'); let progHandle=null; try{ const name=(f.name||'').toLowerCase(); const isJson=name.endsWith('.json')||f.type==='application/json'; const isCsv=name.endsWith('.csv')||f.type==='text/csv'; const isPdf=name.endsWith('.pdf')||f.type==='application/pdf'; const isImage=(f.type||'').startsWith('image/')||/\.(png|jpe?g|webp|heic|heif|gif|bmp|tiff?)$/i.test(name); if(isJson){ const t=await f.text(); const parsed=JSON.parse(t); const arr=Array.isArray(parsed)?parsed:(parsed.dishes||[]); state.dishes=arr.map(normalizeDish); if(Array.isArray(parsed.sections)) state.menuSections=parsed.sections; if(parsed.parserVersion) state.parserVersion=parsed.parserVersion; } else if(isCsv){ const t=await f.text(); state.dishes=csv(t).map(x=>normalizeDish(x)); } else if(isPdf||isImage){ $('#menuImportStatus').textContent=isPdf?'Parsing menu PDF — this can take 1–4 minutes. Please keep this page open while we extract the menu.':'Parsing menu image — this can take 1–4 minutes. Please keep this page open while we extract the menu.'; progHandle=startParseProgress(progEl,textEl); const form=new FormData(); form.append('file',f); const res=await fetch(`${MENU_PARSER_API_BASE}/parse-menu`,{method:'POST',body:form}); const payload=await res.json().catch(()=>({})); if(!res.ok) throw new Error(payload.error||'Menu parse failed'); state.dishes=(payload.dishes||[]).map(x=>normalizeDish(x)); if(Array.isArray(payload.sections)) state.menuSections=payload.sections; if(payload.parserVersion) state.parserVersion=payload.parserVersion; } else { throw new Error('Unsupported file type'); } if(state.parserVersion) console.debug(`Menu parser version: ${state.parserVersion}`); $('#menuImportStatus').textContent=`${state.dishes.length} ${getMenuLabel(state.currentMenu).toLowerCase()} meals imported successfully.`; inputEl.value=''; render(); }catch(err){ $('#menuImportStatus').textContent=`${getMenuLabel(state.currentMenu)} menu import failed: ${err?.message||'Check the file format.'}`; inputEl.value=''; } finally { stopParseProgress(progEl,progHandle); } };
+function normalizeDish(r){ r=r||{}; const name=str(r.name).trim()||'Unnamed dish'; const rawTags=strList(r.tags); const lower=`${name} ${rawTags.join(' ')} ${r.section||''} ${r.category||''}`.toLowerCase(); const add=t=>{ if(!rawTags.includes(t)) rawTags.push(t); }; const shellfishWords=['oyster','clam','mussel','scallop','shrimp','prawn','crab','lobster','crawfish','crayfish','langoustine','uni','urchin','abalone']; const rawBarWords=['raw bar','crudo','ceviche','tartare','sashimi','tartar','carpaccio']; const seafoodWords=['fish','tuna','salmon','halibut','branzino','sea bass','bass','snapper','swordfish','trout','sole','cod','mackerel','anchovy','sardine','octopus','squid','calamari','cuttlefish']; const has=list=>list.some(w=>new RegExp(`(^|[^a-z])${w}(s|es)?($|[^a-z])`).test(lower)); if(has(shellfishWords)) add('shellfish'); if(has(rawBarWords)) add('raw bar'); let protein=r.protein; if(!protein){ if(has(shellfishWords)||has(seafoodWords)||has(rawBarWords)||/[a-z]fish/.test(lower)) protein='seafood'; else if(/beef|steak|filet|ribeye|sirloin|wagyu|tenderloin/.test(lower)) protein='beef'; else if(/chicken|poultry|\bhen\b|turkey/.test(lower)) protein='poultry'; else if(/duck/.test(lower)) protein='duck'; else if(/pork|bacon|prosciutto/.test(lower)) protein='pork'; else if(/lamb/.test(lower)) protein='lamb'; else protein='vegetarian'; } let style=r.style; if(!style){ if(/spicy|chili|chile|harissa|pepper/.test(lower)) style='spicy'; else if(/cream|butter|rich|braised|confit/.test(lower)) style='rich'; else if(/citrus|fresh|light|salad|crudo|sashimi/.test(lower)) style='light'; else if(/bold|hearty|smoke|grill|char/.test(lower)) style='bold'; else style='classic'; } const price=_coercePriceNum(r.price??r.priceUsd??r.cost); const out={id:safeId(r.id,'d'),name,protein:str(protein).toLowerCase(),style:str(style).toLowerCase(),tags:rawTags,section:str(r.section||r.category),price}; if(r.description) out.description=str(r.description); if(price==null && str(r.price).trim()) out.priceText=str(r.price).trim(); return out; }
+const MENU_PARSER_API_BASE='https://tablesomm-menu-parser-api-docker.onrender.com';
+// ===== Import: parse -> review -> replace or merge -> undo =====
+const PARSE_TIMEOUT_MS=5*60*1000;
+const PARSER_TYPES={'image/png':/\.png$/,'image/jpeg':/\.jpe?g$/,'image/webp':/\.webp$/,'image/gif':/\.gif$/,'application/pdf':/\.pdf$/};
+const MAX_FILES=10;
+let importBusy=false, parseController=null, review=null;
+
+function fileKind(f){
+  const name=(f.name||'').toLowerCase(), type=f.type||'';
+  if(name.endsWith('.json')||type==='application/json') return 'json';
+  if(name.endsWith('.csv')||type==='text/csv') return 'csv';
+  const match=Object.keys(PARSER_TYPES).find(t=>type===t || (!type && PARSER_TYPES[t].test(name)));
+  if(!match) return '';
+  return match==='application/pdf'?'pdf':'image';
+}
+function setImportBusy(busy){ importBusy=busy; ['#fileInput','#menuFileInput','#restoreInput','#restoreBtn','#seedBtn','#undoWine','#undoMenu','#undoAll'].forEach(q=>{ $(q).disabled=busy; }); }
+window.addEventListener('beforeunload',e=>{ if(importBusy){ e.preventDefault(); e.returnValue=''; } });
+$$('[data-cancel-parse]').forEach(b=>b.onclick=()=>{ if(parseController) parseController.abort('cancel'); });
+
+function parseError(message,stop){ const e=new Error(message); e.stop=stop; return e; }
+async function callParser(endpoint,file){
+  const controller=new AbortController(); parseController=controller;
+  const timer=setTimeout(()=>controller.abort('timeout'),PARSE_TIMEOUT_MS);
+  try{
+    const form=new FormData(); form.append('file',file);
+    const res=await fetch(`${MENU_PARSER_API_BASE}${endpoint}`,{method:'POST',body:form,signal:controller.signal});
+    const payload=await res.json().catch(()=>null);
+    const detail=payload && typeof payload.error==='string' ? payload.error : '';
+    if(res.status===429){ const wait=Number(res.headers.get('Retry-After')); throw parseError(`The parser is handling too many requests. Wait ${wait>0?wait+' seconds':'a minute'}, then try again.${detail?` (${detail})`:''}`,true); }
+    if([502,503,504].includes(res.status)) throw parseError(detail||'The parser is starting up or temporarily unavailable. Wait about a minute, then try again.',true);
+    if(res.status===413) throw parseError(detail||'That file is too large for the parser. Try a smaller file or fewer pages.');
+    if(!res.ok || detail) throw parseError(detail||`The parser returned an error (${res.status}).`);
+    if(!payload) throw parseError('The parser sent a response that could not be read. Please try again.');
+    return payload;
+  }catch(err){
+    if(controller.signal.aborted){
+      if(controller.signal.reason==='timeout') throw parseError('The parser did not answer within 5 minutes. Try again, or use a smaller file.',true);
+      throw parseError('Import cancelled. Nothing was changed.',true);
+    }
+    if(err instanceof TypeError) throw parseError('Could not reach the parser. Check your connection. If it has been idle it may be waking up, so wait a minute and try again.',true);
+    throw err;
+  }finally{ clearTimeout(timer); parseController=null; }
+}
+function recordsFrom(payload,type){
+  if(Array.isArray(payload)) return payload;
+  const keys=type==='wines'?['wines','items','wineList']:['dishes','items'];
+  for(const k of keys) if(payload && Array.isArray(payload[k])) return payload[k];
+  return [];
+}
+// A review item keeps the normalized record plus which fields the source actually supplied,
+// so merging never overwrites real stock or settings with a guess.
+function toItem(type,raw){
+  const rec=type==='wines'?normalize(raw):normalizeDish(raw);
+  const has=k=>raw[k]!==undefined && raw[k]!==null && raw[k]!=='';
+  const given=new Set(Object.keys(raw).filter(has));
+  if(!str(raw.name).trim()) rec.name='';
+  return {rec,given};
+}
+async function readImport(type,files,onStep){
+  const kinds=files.map(fileKind);
+  if(kinds.some(k=>!k)) throw parseError('Unsupported file type. Use PDF, PNG, JPEG, WEBP, GIF, JSON or CSV (iPhone HEIC photos need to be saved as JPEG first).');
+  if(files.length>1 && kinds.some(k=>k!=='image')) throw parseError('Only photos can be combined. Choose one PDF, JSON or CSV file at a time.');
+  if(files.length>MAX_FILES) throw parseError(`Choose ${MAX_FILES} photos or fewer at a time.`);
+  const out={type,items:[],warnings:[],pagesTotal:null,pagesProcessed:null,sections:null,parserVersion:'',incomplete:false};
+  const addRecords=(records,payload)=>{
+    records.filter(isObj).forEach(r=>out.items.push(toItem(type,r)));
+    if(payload && Array.isArray(payload.sections)) out.sections=(out.sections||[]).concat(payload.sections);
+    if(payload && payload.parserVersion) out.parserVersion=str(payload.parserVersion);
+  };
+  const kind=kinds[0];
+  if(kind==='json'){
+    let parsed; try{ parsed=JSON.parse(await files[0].text()); }catch(_){ throw parseError('That JSON file is not valid.'); }
+    let records=recordsFrom(parsed,type);
+    // A full backup stores menus separately; importing it as a menu takes the active one.
+    if(type==='dishes' && !records.length && parsed) records=(state.currentMenu==='lunch'?parsed.lunchDishes:parsed.dinnerDishes)||[];
+    addRecords(records,parsed);
+  } else if(kind==='csv'){
+    addRecords(csv(await files[0].text()));
+  } else {
+    const endpoint=type==='wines'?'/parse-wine-list':'/parse-menu';
+    let lastError=null;
+    for(let i=0;i<files.length;i++){
+      if(files.length>1) onStep(`Photo ${i+1} of ${files.length}`);
+      try{
+        const payload=await callParser(endpoint,files[i]);
+        const prefix=files.length>1?`${files[i].name}: `:'';
+        (Array.isArray(payload.warnings)?payload.warnings:[]).forEach(w=>out.warnings.push(prefix+str(w)));
+        const total=numOr(payload.pagesTotal,null), done=numOr(payload.pagesProcessed,null);
+        if(total!=null && done!=null){ out.pagesTotal=(out.pagesTotal||0)+total; out.pagesProcessed=(out.pagesProcessed||0)+done; if(done<total) out.incomplete=true; }
+        addRecords(recordsFrom(payload,type),payload);
+      }catch(err){
+        lastError=err; out.incomplete=true;
+        const skipped=err.stop?files.slice(i):[files[i]];
+        out.warnings.push(`Not included: ${skipped.map(f=>f.name).join(', ')}. ${err.message}`);
+        if(err.stop) break;
+      }
+    }
+    if(!out.items.length && lastError) throw lastError;
+    if(files.length>1){ // overlapping photos often repeat a line
+      const seen=new Set(), before=out.items.length;
+      out.items=out.items.filter(it=>{ const k=matchKey(type,it.rec)+'|'+(it.rec.priceBottle??'')+'|'+(it.rec.glassPrice??'')+'|'+(it.rec.price??''); if(!it.rec.name) return true; if(seen.has(k)) return false; seen.add(k); return true; });
+      if(out.items.length<before) out.warnings.push(`${before-out.items.length} repeated item(s) found on more than one photo were combined.`);
+    }
+  }
+  if(!out.items.length) throw parseError(`No ${type==='wines'?'wines':'dishes'} were found in that file. Nothing was changed.${out.warnings.length?' '+out.warnings.join(' '):''}`);
+  return out;
+}
+
+function matchKey(type,r){ const n=str(r.name).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim(); return type==='wines'?`${n}|${str(r.vintage)}`:n; }
+function currentList(type,menu){ return type==='wines'?state.wines:(menu==='lunch'?state.lunchDishes:state.dinnerDishes); }
+function itemFlags(type,it,existingKeys){
+  const r=it.rec, flags=[];
+  if(!r.name.trim()) flags.push('Missing name');
+  if(type==='wines'){ if(!r.priceBottle && !r.glassPrice && !r.halfBottlePrice && !r.carafePrice) flags.push('Missing price'); if(!it.given.has('color') && r.varietal==='Unknown' && r.color==='Red') flags.push('Color not stated: set to Red, please check'); }
+  else if(r.price==null) flags.push(r.priceText?`Price listed as "${r.priceText}"`:'Missing price');
+  return {flags, existing:!!r.name.trim() && existingKeys.has(matchKey(type,r))};
+}
+function mergeList(type,existing,items){
+  const list=existing.map(x=>({...x})), index=new Map(list.map((x,i)=>[matchKey(type,x),i])), ids=new Set(list.map(x=>x.id));
+  items.forEach(({rec,given})=>{
+    const key=matchKey(type,rec), at=index.get(key);
+    if(at===undefined){
+      const added={...rec}; if(ids.has(added.id)) added.id=safeId('',type==='wines'?'w':'d');
+      ids.add(added.id); index.set(key,list.length); list.push(added); return;
+    }
+    const cur=list[at], next={...cur};
+    const filled=v=>v!==''&&v!==null&&v!==undefined&&v!==0;
+    const put=(k,ok=true)=>{ if(ok && filled(rec[k])) next[k]=rec[k]; };
+    const gave=(...keys)=>keys.some(k=>given.has(k));
+    put('section'); put('name');
+    if(type==='wines'){
+      ['region','notes','vintage','priceBottle','glassPrice','halfBottlePrice','carafePrice'].forEach(k=>put(k));
+      put('varietal',rec.varietal!=='Unknown' && (gave('varietal')||!cur.varietal||cur.varietal==='Unknown'));
+      ['color','body','acidity','tannin','sweetness','oak'].forEach(k=>put(k,gave(k)));
+      ['inventory','priority','featured','byGlass'].forEach(k=>{ if(gave(k)) next[k]=rec[k]; });
+      if(rec.glassPrice) next.byGlass=true;
+      next.pairingTags=next.tags=[...new Set([...(cur.pairingTags||[]),...(gave('pairingTags','tags')?rec.pairingTags:[])])];
+    } else {
+      put('description'); if(rec.price!=null) next.price=rec.price;
+      put('protein',gave('protein')); put('style',gave('style'));
+      next.tags=[...new Set([...(cur.tags||[]),...rec.tags])];
+    }
+    list[at]=next;
+  });
+  return list;
+}
+
+// ---------- review dialog ----------
+const reviewDialog=$('#reviewDialog');
+function openReview(data){
+  review=data; review.items.forEach((it,i)=>it.key=i);
+  const existing=currentList(data.type,data.menu);
+  const noun=data.type==='wines'?'wine list':`${data.menu} menu`;
+  $('#reviewTitle').textContent=`Review ${noun} import`;
+  $('#replaceLabel').textContent=`Replace the current ${noun} (${existing.length} item${existing.length===1?'':'s'})`;
+  $('#mergeLabel').textContent='Merge: update matching names, add the rest';
+  $('#reviewDialog input[value="'+(data.incomplete&&existing.length?'merge':'replace')+'"]').checked=true;
+  const notes=data.warnings.slice();
+  if(data.pagesTotal!=null && data.pagesProcessed<data.pagesTotal) notes.unshift(`Only ${data.pagesProcessed} of ${data.pagesTotal} pages were read. Replacing would drop items from the unread pages.`);
+  const box=$('#reviewWarnings'); box.classList.toggle('hidden',!notes.length);
+  box.innerHTML=notes.length?`<strong>Check before importing</strong><ul>${notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:'';
+  $('#reviewFlaggedOnly').checked=false;
+  renderReviewRows(); reviewDialog.showModal(); reviewDialog.querySelector('.review-body').scrollTop=0;
+}
+function renderReviewRows(){
+  const type=review.type;
+  const opt=(list,sel)=>[...new Set([...list,sel])].map(v=>`<option ${v===sel?'selected':''}>${esc(v)}</option>`).join('');
+  const field=(label,key,value,extra='',cls='')=>`<label class="${cls}">${label}<input data-field="${key}" value="${esc(value)}" ${extra}></label>`;
+  const money='type="number" min="0" step="0.01" inputmode="decimal" placeholder="None"';
+  $('#reviewRows').innerHTML=review.items.map(({rec,key})=>`<div class="review-row" data-key="${key}"><div class="flags"></div>`+(type==='wines'
+    ? field('Name','name',rec.name,'placeholder="Required"','wide')+field('Varietal','varietal',rec.varietal,'','wide')+`<label class="wide">Color<select data-field="color">${opt(['Red','White','Rosé','Sparkling','Orange','Dessert'],rec.color)}</select></label>`+field('Vintage','vintage',rec.vintage)+field('Bottle $','priceBottle',rec.priceBottle||'',money)+field('Glass $','glassPrice',rec.glassPrice||'',money)
+    : field('Dish name','name',rec.name,'placeholder="Required"','wide')+field('Price $','price',rec.price??'',money)+`<label class="wide">Protein<select data-field="protein">${opt(['beef','seafood','poultry','chicken','duck','pork','lamb','vegetarian'],rec.protein)}</select></label>`)
+    +`<button type="button" class="btn btn-secondary" data-remove aria-label="Remove ${esc(rec.name||'unnamed item')}">Remove</button></div>`).join('');
+  refreshReview();
+}
+function refreshReview(){
+  const keys=new Set(currentList(review.type,review.menu).map(x=>matchKey(review.type,x)));
+  const merge=$('#reviewDialog input[name="reviewMode"]:checked').value==='merge';
+  let flagged=0, unnamed=0, matched=0;
+  const onlyFlagged=$('#reviewFlaggedOnly').checked;
+  review.items.forEach(it=>{
+    const row=$(`#reviewRows [data-key="${it.key}"]`), {flags,existing}=itemFlags(review.type,it,keys);
+    if(flags.length) flagged++; if(!it.rec.name.trim()) unnamed++; if(existing) matched++;
+    row.classList.toggle('flagged',flags.length>0);
+    row.querySelector('.flags').innerHTML=flags.map(f=>`<span class="pill">${esc(f)}</span>`).join('')+(merge&&existing?'<span class="pill">Updates an existing item</span>':'');
+    // Don't hide the row someone is typing in.
+    row.classList.toggle('hidden',onlyFlagged && !flags.length && !row.contains(document.activeElement));
+  });
+  const n=review.items.length, noun=review.type==='wines'?'wine':'dish';
+  const plural=noun==='dish'?'dishes':'wines';
+  const pages=review.pagesTotal!=null?` · ${review.pagesProcessed} of ${review.pagesTotal} pages read`:'';
+  $('#reviewSummary').textContent=`${n} ${n===1?noun:plural} found · ${flagged} flagged · ${matched} already on your list${pages}`;
+  $('#reviewConfirm').textContent=`Import ${n} ${n===1?noun:plural}`;
+  $('#reviewConfirm').disabled=!n||unnamed>0;
+  $('#reviewBlock').textContent=unnamed?`Name or remove ${unnamed} unnamed item${unnamed===1?'':'s'} to continue.`:'';
+}
+$('#reviewRows').addEventListener('input',e=>{
+  const field=e.target.dataset.field; if(!field) return;
+  const it=review.items.find(x=>String(x.key)===e.target.closest('[data-key]').dataset.key), r=it.rec, v=e.target.value;
+  if(field==='price'){ r.price=v===''?null:Math.max(0,Number(v)); delete r.priceText; }
+  else if(field==='priceBottle'||field==='glassPrice'){ r[field]=Math.max(0,Number(v)||0); if(field==='glassPrice') r.byGlass=r.glassPrice>0; }
+  else r[field]=v;
+  it.given.add(field); refreshReview();
+});
+$('#reviewRows').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-remove]'); if(!btn) return;
+  const row=btn.closest('[data-key]'), next=row.nextElementSibling||row.previousElementSibling;
+  review.items=review.items.filter(x=>String(x.key)!==row.dataset.key); row.remove(); refreshReview();
+  (next?next.querySelector('[data-remove]'):$('#reviewCancel')).focus();
+});
+$('#reviewFlaggedOnly').onchange=refreshReview;
+$$('input[name="reviewMode"]').forEach(r=>r.onchange=refreshReview);
+function closeReview(message){
+  const data=review; if(!data) return; review=null;
+  reviewDialog.close(); $('#reviewRows').innerHTML=''; setImportBusy(false);
+  data.statusEl.textContent=message;
+}
+$('#reviewCancel').onclick=()=>closeReview('Import cancelled. Nothing was changed.');
+reviewDialog.addEventListener('cancel',e=>{ e.preventDefault(); $('#reviewCancel').click(); });
+$('#reviewConfirm').onclick=()=>{
+  const data=review; if(!data) return;
+  const mode=$('#reviewDialog input[name="reviewMode"]:checked').value;
+  const items=data.items.map(it=>({rec:{...it.rec,name:it.rec.name.trim()},given:it.given}));
+  if(!items.length || items.some(it=>!it.rec.name)) return;
+  const before=currentList(data.type,data.menu);
+  const label=data.type==='wines'?'wine import':`${data.menu} menu import`;
+  setUndo({kind:data.type,menu:data.menu,label,list:JSON.parse(JSON.stringify(before)),menuSections:state.menuSections||null});
+  const ids=new Set();
+  const next=mode==='merge'?mergeList(data.type,before,items):items.map(it=>{ const r={...it.rec}; if(ids.has(r.id)) r.id=safeId('',data.type==='wines'?'w':'d'); ids.add(r.id); return r; });
+  if(data.type==='wines'){ state.wines=next; clearWine(); }
+  else {
+    if(data.menu==='lunch') state.lunchDishes=next; else state.dinnerDishes=next;
+    if(data.sections) state.menuSections=data.sections;
+    if(data.parserVersion) state.parserVersion=data.parserVersion;
+    clearDish();
+  }
+  const count=items.length;
+  closeReview('');
+  render();
+  const what=data.type==='wines'?'wines':`${data.menu} dishes`;
+  data.statusEl.textContent=`${mode==='merge'?'Merged':'Imported'} ${count} ${what}. ${next.length} on the list now.${save()?'':' Not saved: see the warning at the top.'}`;
+};
+
+async function startImport(type,inputEl){
+  const files=[...inputEl.files]; inputEl.value='';
+  if(!files.length||importBusy) return;
+  const isWine=type==='wines', menu=state.currentMenu; // the target is fixed when the file is chosen
+  const statusEl=$(isWine?'#importStatus':'#menuImportStatus');
+  const progEl=$(isWine?'#wineParseProgress':'#menuParseProgress'), textEl=$(isWine?'#wineParseProgressText':'#menuParseProgressText');
+  let progress=null, step='';
+  setImportBusy(true);
+  try{
+    const usesParser=files.some(f=>['pdf','image'].includes(fileKind(f)));
+    if(usesParser){
+      progress=startParseProgress(progEl,textEl);
+      clearInterval(progress.id);
+      const tick=()=>{ const ms=Date.now()-progress.start; textEl.textContent=`${step?step+' · ':''}Parsing... elapsed ${fmtElapsed(ms)}${ms>30000?' · a sleeping server can take a while to wake':''}`; };
+      progress.id=setInterval(tick,1000);
+      statusEl.textContent='Reading your file. This can take 1–4 minutes, so keep this page open.';
+    }
+    const data=await readImport(type,files,s=>{ step=s; });
+    statusEl.textContent='Waiting for your review. Nothing has been changed yet.';
+    openReview({...data,menu,statusEl});
+  }catch(err){
+    statusEl.textContent=/^Import cancelled/.test(err.message)?err.message:`Import failed: ${err.message||'Check the file format.'} Your current ${isWine?'wine list':'menu'} was not changed.`;
+    setImportBusy(false);
+  }finally{ stopParseProgress(progEl,progress); }
+}
+$('#fileInput').onchange=e=>startImport('wines',e.target);
+$('#menuFileInput').onchange=e=>startImport('dishes',e.target);
+
+// ---------- undo (survives a reload) ----------
+function setUndo(u){ memoryUndo=u; try{ localStorage.setItem(UNDO_KEY,JSON.stringify(u)); }catch(_){ try{ localStorage.removeItem(UNDO_KEY); }catch(__){} } }
+function getUndo(){ if(memoryUndo) return memoryUndo; try{ const u=JSON.parse(localStorage.getItem(UNDO_KEY)); memoryUndo=isObj(u)&&(Array.isArray(u.list)||isObj(u.state))?u:null; }catch(_){} return memoryUndo; }
+function clearUndo(){ memoryUndo=null; try{ localStorage.removeItem(UNDO_KEY); }catch(_){} }
+function renderUndo(){
+  const u=getUndo();
+  [['#undoWine','wines'],['#undoMenu','dishes'],['#undoAll','all']].forEach(([q,kind])=>{
+    const b=$(q), on=!!u && u.kind===kind; b.classList.toggle('hidden',!on);
+    if(on) b.textContent=`Undo ${u.label}`;
+  });
+}
+function replaceState(raw){ state=sanitizeState(raw); installDishesAlias(state); clearWine(); clearDish(); render(); }
+function undoLast(){
+  const u=getUndo(); if(!u||importBusy) return;
+  if(!confirm(`Undo the ${u.label}? Any edits made to it since then will also be reverted.`)) return;
+  clearUndo();
+  if(u.kind==='all'){ replaceState(u.state); $('#backupStatus').textContent='Previous data restored.'; return; }
+  if(u.kind==='wines'){ state.wines=u.list.map(sanitizeWine); clearWine(); }
+  else {
+    if(u.menu==='lunch') state.lunchDishes=u.list.map(sanitizeDish); else state.dinnerDishes=u.list.map(sanitizeDish);
+    state.menuSections=u.menuSections||undefined; clearDish();
+  }
+  render();
+  $(u.kind==='wines'?'#importStatus':'#menuImportStatus').textContent=`Undone. ${u.kind==='wines'?'Wine list':getMenuLabel(u.menu)+' menu'} restored.`;
+}
+$$('[data-undo]').forEach(b=>b.onclick=undoLast);
+
+// ---------- backup and restore ----------
+function downloadBackup(){ const day=new Date().toISOString().slice(0,10); dl(JSON.stringify(state,null,2),`sommelier-backup-${day}.json`,'application/json'); }
+$('#restoreBtn').onclick=()=>$('#restoreInput').click();
+$('#restoreInput').onchange=async e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f||importBusy) return;
+  const status=$('#backupStatus');
+  try{
+    const data=JSON.parse(await f.text());
+    if(!isObj(data) || !Array.isArray(data.wines) || !(Array.isArray(data.dishes)||Array.isArray(data.dinnerDishes))) throw new Error('not a backup');
+    const next=sanitizeState(data);
+    if(!confirm(`Restore this backup? It has ${next.wines.length} wines, ${next.dinnerDishes.length} dinner and ${next.lunchDishes.length} lunch dishes, and replaces everything on this device. You can undo this.`)){ status.textContent='Restore cancelled.'; return; }
+    setUndo({kind:'all',label:'restore',state:JSON.parse(JSON.stringify(state))});
+    replaceState(next);
+    status.textContent=save()?'Backup restored.':'Backup loaded but could not be saved.';
+  }catch(_){ status.textContent='That file is not a Sommelier or TableSomm backup. Nothing was changed.'; }
+};
 $('#menuTemplateBtn').onclick=()=>{ const m=getMenuLabel(state.currentMenu).toLowerCase(); dl(JSON.stringify(state.dishes.slice(0,2),null,2),`${m}-menu-template.json`,'application/json'); };
 
 // ===== Manager Report =====
@@ -987,7 +1411,7 @@ function priceRange(cw){return `$${cw.priceMin}–$${cw.priceMax}`}
 function buildReport(){
  const wines=state.wines||[];
  const dishes=state.dishes||[];
- const brand=state.branding?.name||'TableSomm';
+ const brand=state.branding?.name||DEFAULT_BRAND;
  if(!wines.length||!dishes.length){
   return `<div class="rpt-header"><h2>Manager Report</h2><p>Import at least one dish and one wine to generate a report.</p></div>`;
  }
@@ -1068,7 +1492,7 @@ function buildReport(){
  if(byGlassCount<6) recs.push(`Only ${byGlassCount} wines are flagged for by-the-glass service. Aim for at least 8–12 BTG selections (sparkling, light white, full white, rosé, light red, full red, plus 1–2 specials) to capture mid-check guests who won’t commit to a bottle.`);
  const featuredCount=wines.filter(w=>w.featured).length;
  if(featuredCount===0) recs.push('No wines are marked Featured. Featuring 3–5 high-margin or campaign wines focuses server attention and measurably increases their pour rate.');
- const lowInventory=wines.filter(w=>(w.inventory||0)<=2).length;
+ const lowInventory=wines.filter(w=>w.inventory!=null&&w.inventory<=2).length;
  if(lowInventory>=3) recs.push(`${lowInventory} wines are at or below 2 bottles of inventory. Review stock before service so featured pours and pairing recommendations don’t hit dead ends.`);
  const reds=wines.filter(w=>w.color==='Red').length;
  const whites=wines.filter(w=>w.color==='White').length;
@@ -1082,7 +1506,7 @@ function buildReport(){
  const renderMissing=(arr,heading,intro)=>arr.length?`<div class="rpt-section"><h3>${esc(heading)}</h3><p class="rpt-intro">${esc(intro)}</p>${arr.map(cw=>`<div class="rpt-item"><div class="row"><div><strong>${esc(cw.varietal)}</strong> &middot; <span class="muted">${esc(cw.region)}</span><div class="rpt-meta">Style: ${esc(cw.body)}-bodied. Example producers: ${esc(cw.exampleProducers)}</div></div><div class="rpt-price">${esc(priceRange(cw))}</div></div><div class="rpt-why">${esc(cw.profile)}</div><div class="rpt-meta"><strong>Why add it:</strong> Pairs with ${cw.dishes.length?'<em>'+cw.dishes.map(esc).join('</em>, <em>')+'</em>':'dishes currently on your menu'}.</div></div>`).join('')}</div>`:'';
 
  return `
- <div class="rpt-header"><h2>${esc(brand)} — Wine List Manager Report</h2><p>Generated ${esc(now.toLocaleString())} &middot; ${dishes.length} meals · ${wines.length} wines on current list</p></div>
+ <div class="rpt-header">${state.branding.logo?`<img src="${esc(state.branding.logo)}" alt="" style="max-height:72px;max-width:220px;object-fit:contain">`:''}<h2>${esc(brand)} — Wine List Manager Report</h2><p>Generated ${esc(now.toLocaleString())} &middot; ${dishes.length} meals · ${wines.length} wines on current list</p></div>
 
  ${renderMissing(missingReds,'Red Wines Worth Adding','Canonical red varietals NOT currently on your list that would pair extremely well with dishes you serve. Recommendations exclude any wines you already carry.')}
 
@@ -1259,7 +1683,7 @@ try{
 <script>
 // Mobile-share fallback: when this standalone index.html is opened on a new phone,
 // local browser storage will not contain the uploaded restaurant logo. Keep the
-// mobile header from showing a blank logo box by falling back to the TableSomm mark.
+// mobile header from showing a blank logo box by falling back to the Sommelier mark.
 (function(){
   const FALLBACK_LOGO = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
@@ -1275,13 +1699,13 @@ try{
     if (mobileLogo && !hasUploadedLogo) {
       mobileLogo.src = FALLBACK_LOGO;
       mobileLogo.style.display = "block";
-      mobileLogo.alt = "TableSomm logo";
+      mobileLogo.alt = "Sommelier logo";
     }
     const heroLogo = document.getElementById("heroBrandLogo");
     if (heroLogo && !hasUploadedLogo) {
       heroLogo.src = FALLBACK_LOGO;
       heroLogo.style.visibility = "visible";
-      heroLogo.alt = "TableSomm logo";
+      heroLogo.alt = "Sommelier logo";
     }
   }
 
